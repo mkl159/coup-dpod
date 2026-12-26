@@ -12,6 +12,8 @@ Coup d'Pod, ce sont 1 à 16 pods lumineux sans fil pour les jeux de réflexes, l
 
 > **Prototype.** Le programme tourne sur un vrai ESP32-C3 et une première version de la base a été imprimée. Les premières cartes sont en commande : aucun pod complet n'a encore été monté. Si tu te lances maintenant, n'en fais qu'un seul d'abord et [raconte-nous](../../issues).
 
+> La page Printables est en cours de création : le lien direct remplacera ici le lien général.
+
 ## Pourquoi tu vas en vouloir une pile
 
 - **16 jeux**, seul ou à deux : Réflexe, Leurre rouge, Mémoire, Bombes, Duel, Ping-pong, Dégaine, Relais…

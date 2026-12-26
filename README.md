@@ -12,6 +12,8 @@ Coup d'Pod is a set of 1 to 16 wireless light pods for reflex games, sports dril
 
 > **Prototype.** The program runs on a real ESP32-C3, and an earlier version of the base has been printed. The first boards are on order: no complete pod has been assembled yet. If you build one now, build a single one first and [tell us how it goes](../../issues).
 
+> The Printables page is being created: the direct link will replace the general one here.
+
 ## Why you'll want a stack of them
 
 - **16 games**, alone or two players: Reflex, Red decoy, Memory, Bombs, Duel, Ping-pong, Quick draw, Relay…
