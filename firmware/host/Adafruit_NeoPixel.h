@@ -1,0 +1,4 @@
+#pragma once
+#define NEO_GRB 0
+#define NEO_KHZ800 0
+struct Adafruit_NeoPixel{uint32_t p[46]={};int n;Adafruit_NeoPixel(int c,int,int):n(c){}void begin(){}void setBrightness(int){}static uint32_t Color(int r,int g,int b){return r<<16|g<<8|b;}void setPixelColor(int i,uint32_t c){p[i]=c;}void setPixelColor(int i,int r,int g,int b){if(i<0||i>=n||r>255||g>255||b>255)fautes+=1000;p[i]=Color(r,g,b);}static uint32_t gamma32(uint32_t c){return c;}static uint32_t ColorHSV(uint16_t h){int s=h/10923,f=(h%10923)*255/10923;int r=0,g=0,b=0;switch(s){case 0:r=255;g=f;break;case 1:r=255-f;g=255;break;case 2:g=255;b=f;break;case 3:g=255-f;b=255;break;case 4:r=f;b=255;break;default:r=255;b=255-f;}return Color(r,g,b);}void fill(uint32_t c){for(int i=0;i<n;i++)p[i]=c;}void show(){if(!railOn)fautes++;int s=0;for(int i=0;i<n;i++)s+=(p[i]>>16)+(p[i]>>8&255)+(p[i]&255);s=s*12/255+23;if(s>courantMax)courantMax=s;for(int i=0;i<n;i++)js_led(i,p[i]);}};
