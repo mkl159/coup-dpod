@@ -10,7 +10,7 @@ Coup d'Pod is a set of 1 to 16 wireless light pods for reflex games, sports dril
 
 **[Play the demo in your browser](https://mkl159.github.io/coup-dpod/)** (it runs the real pod program, simulated) · **[Get the 3D files on Printables](https://www.printables.com/)** · **[Build guide](guide/build.md)**
 
-> **Prototype.** The program runs on a real ESP32-C3, and an earlier version of the base has been printed. The first boards are on order: no complete pod has been assembled yet. If you build one now, build a single one first and [tell us how it goes](../../issues).
+> **Prototype.** The program runs on two real ESP32-C3 boards, with no sensor or LEDs yet, and an earlier version of the base has been printed. The first boards are on order: no complete pod has been assembled yet. If you build one now, build a single one first and [tell us how it goes](../../issues).
 
 > The Printables page is being created: the direct link will replace the general one here.
 
@@ -18,10 +18,14 @@ Coup d'Pod is a set of 1 to 16 wireless light pods for reflex games, sports dril
 
 - **16 games**, alone or two players: Reflex, Red decoy, Memory, Bombs, Duel, Ping-pong, Quick draw, Relay…
 - **8 of them need no phone.** Tap a pod three times, pick a game by tapping, play.
+- **One scoreboard for the whole family.** A name and a colour for each player, tournaments, a challenge of the day, a giant score display.
+- **Real training.** Ready-made sessions with their rest times, and a course you draw with your finger.
 - **46 LEDs around the edge**, so you can see the colour from the side and from across the room.
 - **One cable charges the whole stack.** Magnetic contacts pass the power from pod to pod, and the pods share it out by radio.
-- **They know when they're unwell.** Low battery, weak signal, silent sensor: the pod says so with its light, the phone says why.
-- **Your progress stays on your phone.** Reaction time, records, trophies.
+- **They know when they're unwell.** Low battery, weak signal, silent sensor: the pod says so with its light, the phone says why. A check-up tests the sensor, the motor, the lights and the battery.
+- **Tuned to your table.** A short test teaches each pod to ignore a knock on the table and to count your tap.
+- **Updated without a cable.** Choose a file on the page, and every pod that is switched on gets the new program.
+- **Your progress stays with you.** Reaction time, records, trophies: the master pod keeps them, nothing goes online.
 - **Rubber O-rings take the knocks**, and you can swap them for another colour.
 
 ![The phone page: choose a game, play, check the pods](images/06_telephone.jpg)
@@ -59,7 +63,7 @@ The full [schematic](pcb/schematic.pdf) and the [KiCad board](pcb/kicad) are inc
 One Arduino sketch, [`firmware/pod/pod.ino`](firmware/pod/pod.ino), and one web page, [`page_src.html`](firmware/page_src.html), compressed into the chip. The same sketch also compiles to WebAssembly, which gives you two things:
 
 - the [browser demo](https://mkl159.github.io/coup-dpod/), with up to 16 simulated pods;
-- **278 automatic checks** that play the games, unplug pods in the middle of a round and drain the batteries.
+- **457 automatic checks** that play the games, unplug pods in the middle of a round, lose radio messages and drain the batteries.
 
 ```bash
 cd firmware
@@ -67,15 +71,15 @@ node banc.mjs reflexe        # one group of tests; the names are in banc.mjs
 node banc_charge.mjs ensemble
 ```
 
-Measured on a real chip: the page opens in 0.14 s, and 499 requests in a row were answered without a loss.
+Measured on two real ESP32-C3 boards with version 10: the page is ready in 0.34 s, 12 simulated phones at once all get their answers, the game waits 56 ms at worst, and updating both boards takes 63 s.
 
-To build it yourself: board `ESP32C3 Dev Module`, `USB CDC On Boot: Enabled`, esp32 core 4.0, library Adafruit NeoPixel 1.16. See [`firmware/README.md`](firmware/README.md).
+To build it yourself: board `ESP32C3 Dev Module`, `USB CDC On Boot: Enabled`, partition scheme `Minimal SPIFFS`, esp32 core 4.0, library Adafruit NeoPixel 1.16. See [`firmware/README.md`](firmware/README.md).
 
 ## Please read before building
 
 - It contains a **lithium-ion cell**. Check the polarity with a multimeter before plugging it in, never leave the charge unattended, and don't use a damaged cell.
 - It is a DIY project for adults who solder. **It is not a certified toy** and must not be given to young children.
-- Light in full sun, drop resistance and battery life (about 12 hours with 5 pods) are **calculated, not measured**.
+- Light in full sun, drop resistance and battery life (about 12 hours with 5 pods) are **calculated, not measured**. The table test and the check-up have never met a real sensor yet.
 
 ## Licence
 
