@@ -1,0 +1,3831 @@
+# Les trois langues de la page. La page (page_src.html) reste écrite en français ; langues.py y ajoute l'anglais et l'espagnol.
+# Un bloc par phrase, une ligne vide entre deux blocs. « fr » doit être exactement le texte de la page.
+#   _ au début ou à la fin : une espace.   ~ : une espace insécable.   # dans un message du maître : un nombre.
+#   avant : seulement quand ce morceau de programme est juste avant le texte (le même mot peut avoir deux sens) ; | entre deux possibilités.
+#   code : une phrase dont l'ordre change ; les trois lignes sont du programme.
+# Phrase oubliée, ou qui ne sert plus : la page refuse de se refaire et dit laquelle (python3 langues.py).
+
+# ---- Lumières et couleurs
+fr éteint
+en off
+es apagado
+
+fr Fixe
+en Steady
+es Fija
+
+fr Clignote
+en Blink
+es Parpadea
+
+fr Tourne
+en Spin
+es Gira
+
+fr Respire
+en Breathe
+es Respira
+
+fr Sablier
+en Timer
+es Reloj
+
+# ---- Les jeux et leurs règles
+fr Comment jouer
+en How to play
+es Cómo se juega
+
+fr Points
+en Scoring
+es Puntos
+
+fr Placer les pods
+en Placing the pods
+es Colocar los pods
+
+fr Astuce
+en Tip
+es Truco
+
+fr Réflexe
+en Reflex
+es Reflejos
+
+fr Plus vite que ton ombre.
+en Faster than your own shadow.
+es Más rápido que tu sombra.
+
+fr Tape le pod allumé, le plus vite possible.
+en Hit the lit pod, as fast as you can.
+es Golpea el pod encendido lo más rápido posible.
+
+fr Un pod s’allume au hasard. Tape-le : il s’éteint et un autre s’allume.
+en A random pod lights up. Hit it: it goes out and another one lights up.
+es Se enciende un pod al azar. Golpéalo: se apaga y se enciende otro.
+
+fr 1 point par pod. Regarde surtout ta moyenne : plus elle est basse, plus tu es vif.
+en 1 point per pod. Keep an eye on your average: the lower it is, the sharper you are.
+es 1 punto por pod. Fíjate sobre todo en tu media: cuanto más baja, más reflejos tienes.
+
+fr En arc de cercle devant toi, à portée de main.
+en In an arc in front of you, within arm’s reach.
+es En arco delante de ti, al alcance de la mano.
+
+fr Reviens au centre après chaque tape.
+en Come back to the centre after each hit.
+es Vuelve al centro después de cada golpe.
+
+fr Leurre rouge
+en Red herring
+es Trampa roja
+
+fr À ce jeu, les taureaux perdent toujours.
+en Bulls always lose this one.
+es En este juego, los toros siempre pierden.
+
+fr Tape le vert, jamais le rouge.
+en Hit the green, never the red.
+es Golpea el verde, nunca el rojo.
+
+fr Un pod vert et un pod rouge s’allument ensemble. Seul le vert compte.
+en A green pod and a red pod light up together. Only the green one counts.
+es Un pod verde y uno rojo se encienden a la vez. Solo cuenta el verde.
+
+fr 1 point par vert. Taper le rouge compte une erreur.
+en 1 point per green. Hitting the red counts as a mistake.
+es 1 punto por cada verde. Golpear el rojo cuenta como error.
+
+fr 4 pods ou plus, bien écartés.
+en 4 pods or more, well spread out.
+es 4 pods o más, bien separados.
+
+fr Regarde avant de partir : la main va souvent au plus proche.
+en Look before you move: your hand tends to go for the nearest one.
+es Mira antes de lanzarte: la mano suele irse al más cercano.
+
+fr Duel
+en Duel
+es Duelo
+
+fr Il ne peut en rester qu’un.
+en There can be only one.
+es Solo puede quedar uno.
+
+fr Chacun sa couleur, le plus de touches gagne.
+en One colour each, the most hits wins.
+es Cada uno con su color: gana quien más toques dé.
+
+fr Un pod bleu et un pod orange sont allumés en même temps. Chaque joueur ne tape que sa couleur.
+en A blue pod and an orange pod are lit at the same time. Each player hits only their own colour.
+es Hay un pod azul y uno naranja encendidos a la vez. Cada jugador golpea solo su color.
+
+fr 1 point par pod de ta couleur.
+en 1 point per pod of your colour.
+es 1 punto por cada pod de tu color.
+
+fr 6 pods en rond, les deux joueurs au milieu.
+en 6 pods in a circle, both players in the middle.
+es 6 pods en círculo, los dos jugadores en el centro.
+
+fr Les pods ne savent pas qui tape : on joue franc jeu.
+en The pods can’t tell who is hitting: play fair.
+es Los pods no saben quién golpea: juego limpio.
+
+fr Mémoire
+en Memory
+es Memoria
+
+fr Dory n’a jamais dépassé 2.
+en Dory never got past 2.
+es Dory nunca pasó de 2.
+
+fr Retiens la suite et refais-la.
+en Remember the sequence and repeat it.
+es Memoriza la secuencia y repítela.
+
+fr Les pods montrent une suite. Quand ils passent en veilleuse, tape-les dans le même ordre. La suite s’allonge d’un pod à chaque fois.
+en The pods show a sequence. When they dim, hit them in the same order. The sequence grows by one pod each time.
+es Los pods muestran una secuencia. Cuando se atenúen, golpéalos en el mismo orden. La secuencia crece un pod cada vez.
+
+fr Ton score est la plus longue suite réussie. Une erreur et c’est fini : le bon pod clignote en vert.
+en Your score is the longest sequence you get right. One mistake and it’s over: the right pod flashes green.
+es Tu puntuación es la secuencia más larga que aciertes. Un error y se acabó: el pod correcto parpadea en verde.
+
+fr 4 ou 5 pods visibles d’un coup d’œil.
+en 4 or 5 pods you can see at a glance.
+es 4 o 5 pods que veas de un vistazo.
+
+fr Dis les numéros à voix haute.
+en Say the numbers out loud.
+es Di los números en voz alta.
+
+fr Survie
+en Survival
+es Supervivencia
+
+fr Insère une pièce pour continuer.
+en Insert coin to continue.
+es Inserta una moneda para continuar.
+
+fr Toujours plus vite, avec 3 vies.
+en Faster and faster, with 3 lives.
+es Cada vez más rápido, con 3 vidas.
+
+fr Comme Réflexe, mais le temps limite raccourcit de 6 % à chaque touche.
+en Like Reflex, but the time limit shrinks by 6% with every hit.
+es Como Reflejos, pero el tiempo límite se acorta un 6 % con cada toque.
+
+fr 1 point par pod. Un pod raté coûte une vie. À la troisième, la partie s’arrête.
+en 1 point per pod. A missed pod costs a life. On the third, the game stops.
+es 1 punto por pod. Fallar un pod cuesta una vida. A la tercera, se acaba la partida.
+
+fr En arc de cercle, assez serrés.
+en In an arc, fairly close together.
+es En arco, bastante juntos.
+
+fr Choisis la lumière Sablier : les LED montrent le temps qui reste.
+en Choose the Timer light: the LEDs show the time left.
+es Elige la luz Reloj: los LED muestran el tiempo que queda.
+
+fr Parcours
+en Circuit
+es Circuito
+
+fr Cours, Forrest, cours !
+en Run, Forrest, run!
+es ¡Corre, Forrest, corre!
+
+fr Cours de pod en pod, dans l’ordre.
+en Run from pod to pod, in order.
+es Corre de pod en pod, en orden.
+
+fr Les pods s’allument toujours dans l’ordre : 1, 2, 3… puis on recommence.
+en The pods always light up in order: 1, 2, 3… then start over.
+es Los pods se encienden siempre en orden: 1, 2, 3… y vuelta a empezar.
+
+fr Le nombre de touches, de tours complets et ton temps moyen entre deux pods.
+en The number of hits, of full laps, and your average time between two pods.
+es El número de toques, de vueltas completas y tu tiempo medio entre dos pods.
+
+fr En circuit, à quelques mètres les uns des autres.
+en In a circuit, a few metres apart.
+es En circuito, a unos metros unos de otros.
+
+fr Refais le même parcours chaque semaine et compare tes records.
+en Do the same circuit every week and compare your records.
+es Repite el mismo circuito cada semana y compara tus récords.
+
+fr Éteins tout
+en Lights out
+es Apágalo todo
+
+fr C’est pas Versailles ici !
+en Who left all the lights on?
+es ¡Que esto parece una feria!
+
+fr Tout s’allume : éteins tout.
+en Everything lights up: put it all out.
+es Todo se enciende: apágalo todo.
+
+fr Tous les pods s’allument d’un coup. Tape-les tous, dans l’ordre que tu veux, puis une nouvelle vague part.
+en All the pods light up at once. Hit them all, in any order you like, then a new wave starts.
+es Todos los pods se encienden de golpe. Golpéalos todos, en el orden que quieras, y empieza otra oleada.
+
+fr Le nombre de vagues complètes et ta vague la plus rapide.
+en The number of complete waves and your fastest wave.
+es El número de oleadas completas y tu oleada más rápida.
+
+fr Éparpillés dans toute la pièce.
+en Scattered all over the room.
+es Repartidos por toda la habitación.
+
+fr Repère ton chemin avant de démarrer.
+en Work out your route before you start.
+es Piensa tu recorrido antes de empezar.
+
+fr Deux mains
+en Two hands
+es A dos manos
+
+fr Un grand pouvoir implique deux grandes mains.
+en With great power come two great hands.
+es Un gran poder conlleva dos grandes manos.
+
+fr Deux pods à la fois, une main chacun.
+en Two pods at a time, one hand each.
+es Dos pods a la vez, una mano para cada uno.
+
+fr Deux pods s’allument ensemble. Tape-les tous les deux.
+en Two pods light up together. Hit them both.
+es Se encienden dos pods a la vez. Golpea los dos.
+
+fr 1 point par paire. Le chrono s’arrête au deuxième pod.
+en 1 point per pair. The clock stops at the second pod.
+es 1 punto por par. El crono se para con el segundo pod.
+
+fr 4 pods ou plus sur une table, à portée des deux bras.
+en 4 pods or more on a table, within reach of both arms.
+es 4 pods o más sobre una mesa, al alcance de ambos brazos.
+
+fr Croise les bras quand il le faut !
+en Cross your arms when you have to!
+es ¡Cruza los brazos cuando haga falta!
+
+fr Bombes
+en Bombs
+es Bombas
+
+fr Fil rouge ou fil bleu ?
+en Red wire or blue wire?
+es ¿Cable rojo o cable azul?
+
+fr Désamorce les bombes avant l’explosion.
+en Defuse the bombs before they blow.
+es Desactiva las bombas antes de que exploten.
+
+fr Une bombe clignote de plus en plus vite. Tape-la avant la fin. Toutes les 6 bombes désamorcées, une de plus peut s’allumer en même temps.
+en A bomb flashes faster and faster. Hit it before time runs out. For every 6 bombs defused, one more can light up at the same time.
+es Una bomba parpadea cada vez más rápido. Golpéala antes del final. Por cada 6 bombas desactivadas, puede encenderse una más a la vez.
+
+fr 1 point par bombe. À la troisième explosion, c’est perdu.
+en 1 point per bomb. On the third explosion, you lose.
+es 1 punto por bomba. A la tercera explosión, has perdido.
+
+fr 5 pods ou plus, éparpillés.
+en 5 pods or more, scattered.
+es 5 pods o más, repartidos.
+
+fr Va d’abord vers celle qui clignote le plus vite.
+en Go first for the one flashing fastest.
+es Ve primero a por la que parpadea más rápido.
+
+fr Feu vert
+en Green light
+es Luz verde
+
+fr 1, 2, 3, soleil !
+en Red light, green light!
+es Un, dos, tres, ¡escondite inglés!
+
+fr Attends le vert, puis tape.
+en Wait for green, then hit.
+es Espera el verde y golpea.
+
+fr Un pod s’allume en rouge. Il passe au vert après un temps surprise : tape à ce moment-là.
+en A pod lights up red. It turns green after a surprise delay: hit it right then.
+es Un pod se enciende en rojo. Pasa a verde tras un tiempo sorpresa: golpéalo en ese momento.
+
+fr 1 point par bon départ. Taper sur le rouge compte un faux départ.
+en 1 point per good start. Hitting on red counts as a false start.
+es 1 punto por buena salida. Golpear en rojo cuenta como salida nula.
+
+fr Un seul pod suffit.
+en One pod is enough.
+es Basta con un solo pod.
+
+fr Pose la main juste au-dessus, sans toucher.
+en Hold your hand just above it, without touching.
+es Pon la mano justo encima, sin tocar.
+
+fr Bonne couleur
+en Right colour
+es Color correcto
+
+fr Pilule bleue ou pilule rouge ?
+en Blue pill or red pill?
+es ¿Pastilla azul o pastilla roja?
+
+fr Retrouve la couleur annoncée.
+en Find the colour you were shown.
+es Encuentra el color anunciado.
+
+fr Tous les pods montrent une couleur. Puis plusieurs pods s’allument, chacun de sa couleur : tape celui qui a la bonne.
+en All the pods show one colour. Then several pods light up, each in its own colour: hit the one that matches.
+es Todos los pods muestran un color. Luego se encienden varios, cada uno con su color: golpea el que tenga el correcto.
+
+fr 1 point par bonne couleur. Les autres comptent une erreur.
+en 1 point per right colour. The others count as a mistake.
+es 1 punto por color correcto. Los demás cuentan como error.
+
+fr 4 pods ou plus.
+en 4 pods or more.
+es 4 pods o más.
+
+fr Répète la couleur dans ta tête.
+en Keep repeating the colour in your head.
+es Repite el color mentalmente.
+
+fr Territoire
+en Territory
+es Territorio
+
+fr Repeins les pods à ta couleur.
+en Repaint the pods in your colour.
+es Repinta los pods de tu color.
+
+fr Tous les pods sont bleus ou orange. Taper un pod le fait changer de camp : le joueur bleu tape les orange, et l’inverse.
+en Every pod is blue or orange. Hitting a pod makes it switch sides: the blue player hits the orange ones, and vice versa.
+es Todos los pods son azules o naranjas. Golpear un pod lo cambia de bando: el jugador azul golpea los naranjas, y al revés.
+
+fr À la fin du temps, celui qui a le plus de pods gagne.
+en When time is up, whoever has the most pods wins.
+es Al acabar el tiempo, gana quien tenga más pods.
+
+fr 6 pods ou plus, dans toute la pièce.
+en 6 pods or more, all over the room.
+es 6 pods o más, por toda la habitación.
+
+fr Garde un œil sur les pods derrière toi.
+en Keep an eye on the pods behind you.
+es No pierdas de vista los pods que tienes detrás.
+
+fr Perdre sans marquer, c’est embrasser Fanny.
+en Lose without scoring and the drinks are on you.
+es Quien pierde a cero, invita.
+
+fr Renvoie la balle dans l’autre camp.
+en Send the ball back to the other side.
+es Devuelve la pelota al otro campo.
+
+fr Un pod s’allume dans un camp. Tape-le et la balle part chez l’autre. Le temps raccourcit de 6 % à chaque échange.
+en A pod lights up on one side. Hit it and the ball goes to the other. The time shrinks by 6% with every exchange.
+es Se enciende un pod en un campo. Golpéalo y la pelota pasa al otro. El tiempo se acorta un 6 % en cada intercambio.
+
+fr Balle ratée : 1 point pour l’autre. Le premier au score choisi gagne.
+en Missed ball: 1 point to the other player. First to the chosen score wins.
+es Pelota fallada: 1 punto para el rival. Gana quien llegue antes a la puntuación elegida.
+
+fr Face à face, chacun ses pods devant lui. Touche « Montrer les camps » pour savoir qui prend lesquels.
+en Face to face, each with their own pods in front. Tap “Show the sides” to see who takes which.
+es Cara a cara, cada uno con sus pods delante. Toca «Mostrar los campos» para saber cuáles son de cada uno.
+
+fr Deux pods par joueur, c’est déjà sportif.
+en Two pods per player is already a workout.
+es Con dos pods por jugador ya se suda.
+
+fr Dégaine
+en Quick draw
+es Desenfunda
+
+fr Ce saloon est trop petit pour vous deux.
+en This town ain’t big enough for the both of you.
+es Este pueblo es demasiado pequeño para los dos.
+
+fr Le premier à taper au vert gagne.
+en First to hit on green wins.
+es Gana el primero que golpee en verde.
+
+fr Un pod de chaque camp s’allume en rouge. Après un temps surprise, les deux passent au vert.
+en One pod on each side lights up red. After a surprise delay, both turn green.
+es Un pod de cada lado se enciende en rojo. Tras un tiempo sorpresa, los dos pasan a verde.
+
+fr Le plus rapide marque 1 point. Taper trop tôt donne le point à l’autre.
+en The faster player scores 1 point. Hit too early and the point goes to the other.
+es El más rápido gana 1 punto. Golpear antes de tiempo da el punto al rival.
+
+fr Un pod devant chaque joueur, à la même distance.
+en One pod in front of each player, at the same distance.
+es Un pod delante de cada jugador, a la misma distancia.
+
+fr Mains dans le dos au départ, pour être à égalité.
+en Hands behind your backs at the start, to keep it fair.
+es Manos a la espalda al empezar, para estar igualados.
+
+fr Relais
+en Relay
+es Relevos
+
+fr Un pour tous, tous pour un.
+en One for all, all for one.
+es Uno para todos y todos para uno.
+
+fr En équipe, chacun son tour.
+en As a team, taking turns.
+es En equipo, por turnos.
+
+fr Un pod bleu, puis un orange, et ainsi de suite. Chacun tape sa couleur. Le temps raccourcit à chaque passe.
+en A blue pod, then an orange one, and so on. Each player hits their own colour. The time shrinks with every pass.
+es Un pod azul, luego uno naranja, y así sucesivamente. Cada uno golpea su color. El tiempo se acorta en cada pase.
+
+fr Votre score commun est le nombre de passes. Au troisième raté, c’est fini.
+en Your shared score is the number of passes. On the third miss, it’s over.
+es La puntuación común es el número de pases. Al tercer fallo, se acabó.
+
+fr Au milieu de la pièce, mélangés.
+en In the middle of the room, mixed up.
+es En medio de la habitación, mezclados.
+
+fr Annoncez « à toi ! » après chaque tape.
+en Call “yours!” after each hit.
+es Di «¡tuya!» después de cada golpe.
+
+fr La mèche
+en The fuse
+es La mecha
+
+fr Surtout, ne vends pas la mèche.
+en Try not to blow a fuse.
+es ¡A toda mecha!
+
+fr Éteins la mèche avant qu’elle ait fini de brûler.
+en Put out the fuse before it burns down.
+es Apaga la mecha antes de que se consuma.
+
+fr Un pod s’allume en entier. Sa couronne se vide LED par LED, passe du vert au rouge et clignote de plus en plus vite. Tape-le avant la dernière LED : une autre mèche s’allume ailleurs.
+en A pod lights up fully. Its ring empties LED by LED, goes from green to red and flashes faster and faster. Hit it before the last LED: another fuse lights up somewhere else.
+es Un pod se enciende entero. Su anillo se vacía LED a LED, pasa del verde al rojo y parpadea cada vez más rápido. Golpéalo antes del último LED: otra mecha se enciende en otro sitio.
+
+fr 1 point par mèche éteinte à temps. Si elle brûle jusqu’au bout, le pod vibre et ça compte un raté.
+en 1 point per fuse put out in time. If it burns to the end, the pod buzzes and it counts as a miss.
+es 1 punto por mecha apagada a tiempo. Si se consume del todo, el pod vibra y cuenta como fallo.
+
+fr Éparpillés dans la pièce, visibles de loin.
+en Scattered around the room, visible from afar.
+es Repartidos por la habitación, visibles de lejos.
+
+fr Règle le temps pour l’éteindre : 5 secondes pour courir, 1 seconde pour transpirer.
+en Set the time to put it out: 5 seconds to run, 1 second to sweat.
+es Ajusta el tiempo para apagarla: 5 segundos para correr, 1 segundo para sudar.
+
+# ---- Les joueurs
+fr Le pod maître ne répond pas.
+en The master pod isn’t answering.
+es El pod maestro no responde.
+
+fr Couleur
+en Colour
+es Color
+
+fr _fois par seconde
+en _times a second
+es _veces por segundo
+
+fr Qui joue ?
+en Who’s playing?
+es ¿Quién juega?
+
+fr Orange
+en Orange
+es Naranja
+
+fr Bleu
+en Blue
+es Azul
+
+fr Joueur
+en Player
+es Jugador
+
+fr Joueur orange
+en Orange player
+es Jugador naranja
+
+fr Joueur bleu
+en Blue player
+es Jugador azul
+
+fr à choisir
+en not chosen yet
+es por elegir
+
+fr Qui joue en bleu ?
+en Who plays blue?
+es ¿Quién juega en azul?
+
+fr Qui joue en orange ?
+en Who plays orange?
+es ¿Quién juega en naranja?
+
+fr Sans nom
+en No name
+es Sin nombre
+
+fr Pas encore joué
+en No games yet
+es Aún sin partidas
+
+fr La partie compte pour tout le monde
+en The game counts for everyone
+es La partida cuenta para todos
+
+fr Modifier_
+en Edit_
+es Editar_
+
+fr Ajouter un joueur
+en Add a player
+es Añadir un jugador
+
+fr Prénom ou surnom
+en First name or nickname
+es Nombre o apodo
+
+fr Couleur_
+en Colour_
+es Color_
+
+fr Donne un nom à chaque joueur : chacun aura ses records, son niveau et ses trophées.
+en Give each player a name: everyone gets their own records, level and trophies.
+es Pon un nombre a cada jugador: cada uno tendrá sus récords, su nivel y sus trofeos.
+
+fr Nom
+en Name
+es Nombre
+
+fr Enregistrer
+en Save
+es Guardar
+
+fr Ajouter
+en Add
+es Añadir
+
+fr Supprimer
+en Delete
+es Eliminar
+
+fr Toucher encore pour supprimer_
+en Tap again to delete_
+es Toca otra vez para eliminar a_
+
+fr Retour
+en Back
+es Volver
+
+# ---- Les pods sur le terrain
+fr Garde au moins un pod.
+en Keep at least one pod.
+es Deja al menos un pod.
+
+fr Le pod_
+en Pod_
+es El pod_
+
+fr _jouera même en charge.
+en _will play even while charging.
+es _jugará aunque esté cargando.
+
+fr _est éteint ou trop loin.
+en _is off or too far away.
+es _está apagado o demasiado lejos.
+
+fr Touche les pods dans l’ordre où tu veux courir.
+en Tap the pods in the order you want to run.
+es Toca los pods en el orden en que quieras correr.
+
+fr moins d’1 m
+en under 1 m
+es menos de 1 m
+
+fr plus de 14 m
+en over 14 m
+es más de 14 m
+
+fr Allume au moins 2 pods.
+en Switch on at least 2 pods.
+es Enciende al menos 2 pods.
+
+fr Distances depuis le pod_
+en Distances from pod_
+es Distancias desde el pod_
+
+fr . Touche un autre pod pour changer. C’est une estimation tirée du signal radio : un corps ou un mur peut la fausser du simple au double. La carte peut aussi être tournée ou en miroir.
+en . Tap another pod to change. This is an estimate based on the radio signal: a body or a wall can throw it off by a factor of two. The map may also be rotated or mirrored.
+es . Toca otro pod para cambiar. Es una estimación a partir de la señal de radio: un cuerpo o una pared puede falsearla hasta el doble. El mapa también puede salir girado o en espejo.
+
+# ---- La charge
+fr une heure environ
+en about an hour
+es una hora más o menos
+
+fr Sur le chargeur
+en On the charger
+es En el cargador
+
+fr Tout est plein. Que la charge soit avec toi.
+en All full. May the charge be with you.
+es Todo está lleno. Que la carga te acompañe.
+
+fr Il est plein. Que la charge soit avec toi.
+en It’s full. May the charge be with you.
+es Está lleno. Que la carga te acompañe.
+
+fr Il sera plein dans_
+en It will be full in_
+es Estará lleno en_
+
+fr _pods se partagent le courant :_
+en _pods are sharing the current:_
+es _pods se reparten la corriente:_
+
+fr _A en tout. Tout sera plein dans_
+en _A in all. Everything will be full in_
+es _A en total. Todo estará lleno en_
+
+fr Ils se comptent : la charge rapide arrive dans 30 secondes.
+en They’re counting each other: fast charging starts in 30 seconds.
+es Se están contando: la carga rápida llega en 30 segundos.
+
+fr Les plus vides chargent en rapide, les autres en douce, puis ça tourne.
+en The emptiest ones charge fast, the others gently, then they swap.
+es Los más vacíos cargan rápido, los demás despacio, y luego se turnan.
+
+fr Plus de 5 pods : branche le câble dans un pod du milieu, le courant circule mieux.
+en More than 5 pods: plug the cable into one in the middle, the current flows better.
+es Más de 5 pods: enchufa el cable en uno del medio, la corriente circula mejor.
+
+fr zzz : il dort pour charger plus vite. Débranche le câble, il se réveille tout seul.
+en zzz: it sleeps so it charges faster. Unplug the cable and it wakes up by itself.
+es zzz: duerme para cargar más rápido. Desenchufa el cable y se despierta solo.
+
+fr Belle tour. Pise est jalouse.
+en Nice tower. Pisa is jealous.
+es Bonita torre. Pisa está celosa.
+
+# ---- Signal, pile, ennuis
+fr Aucun signal
+en No signal
+es Sin señal
+
+fr Signal faible
+en Weak signal
+es Señal débil
+
+fr Signal moyen
+en Fair signal
+es Señal media
+
+fr Bon signal
+en Good signal
+es Buena señal
+
+fr Signal fort
+en Strong signal
+es Señal fuerte
+
+fr Pile inconnue
+en Battery unknown
+es Batería desconocida
+
+fr Pile à_
+en Battery at_
+es Batería al_
+
+fr , en charge
+en , charging
+es , cargando
+
+fr ne sent pas les tapes
+en can’t feel hits
+es no nota los golpes
+
+fr Son capteur ne répond plus. Vérifie les 8 soudures du GY-291.
+en Its sensor isn’t answering. Check the 8 solder joints of the GY-291.
+es Su sensor no responde. Revisa las 8 soldaduras del GY-291.
+
+fr n’a pas le même programme
+en has a different program
+es no tiene el mismo programa
+
+fr Réglages, puis « Mettre à jour les pods ».
+en Settings, then “Update the pods”.
+es Ajustes y luego «Actualizar los pods».
+
+fr s’allume mais aucune tape n’arrive
+en lights up but no hit comes through
+es se enciende, pero no llega ningún golpe
+
+fr Touche « Les contrôler ». S’il reste blanc, choisis une force de frappe plus légère.
+en Tap “Check them”. If it stays white, choose a lighter hit strength.
+es Toca «Probarlos». Si se queda en blanco, elige una fuerza de golpe más suave.
+
+fr pile faible
+en low battery
+es batería baja
+
+fr Mets-le à charger. Il s’endormira tout seul quand elle sera vide.
+en Put it on charge. It will fall asleep by itself when the battery is empty.
+es Ponlo a cargar. Se dormirá solo cuando se vacíe.
+
+fr a redémarré tout seul
+en restarted by itself
+es se ha reiniciado solo
+
+fr Son courant a coupé un instant. Recharge-le. Si ça recommence, vérifie la fiche de sa pile ou son câble.
+en Its power cut out for a moment. Charge it. If it happens again, check its battery plug or its cable.
+es Se le cortó la corriente un instante. Cárgalo. Si vuelve a pasar, revisa el conector de la batería o el cable.
+
+fr Son programme a planté, puis il est reparti. L’endroit exact est noté dans Réglages, « Boîte noire ».
+en Its program crashed, then it started again. The exact spot is noted in Settings, “Black box”.
+es Su programa falló y volvió a arrancar. El punto exacto está anotado en Ajustes, «Caja negra».
+
+fr signal faible
+en weak signal
+es señal débil
+
+fr Rapproche-le du maître, ou augmente la portée dans Réglages.
+en Move it closer to the master, or increase the range in Settings.
+es Acércalo al maestro o aumenta el alcance en Ajustes.
+
+fr _: pile faible,_
+en : low battery,_
+es : batería baja,_
+
+fr _perdu en pleine partie : pile vide, éteint ou trop loin.
+en _lost in the middle of a game: flat battery, switched off or too far away.
+es _perdido en plena partida: batería vacía, apagado o demasiado lejos.
+
+fr _ne répond plus : éteint ou trop loin.
+en _isn’t answering any more: switched off or too far away.
+es _ya no responde: apagado o demasiado lejos.
+
+fr _à vérifier
+en _to check
+es _por revisar
+
+fr Tape chaque pod blanc. Il devient vert et vibre :_
+en Hit each white pod. It turns green and buzzes:_
+es Golpea cada pod blanco. Se pone verde y vibra:_
+
+fr Pas de réponse du pod_
+en No answer from pod_
+es Sin respuesta del pod_
+
+fr . Vérifie son capteur, ou choisis une force de frappe plus légère.
+en . Check its sensor, or choose a lighter hit strength.
+es . Revisa su sensor o elige una fuerza de golpe más suave.
+
+fr Tout va bien : les_
+en All good: all_
+es Todo bien: los_
+
+fr _pods répondent. Lumière, vibreur, capteur et radio sont bons.
+en _pods answer. Light, motor, sensor and radio are fine.
+es _pods responden. Luz, motor, sensor y radio están bien.
+
+fr Les_
+en All_
+es Los_
+
+fr _pods répondent.
+en _pods answer.
+es _pods responden.
+
+fr Arrêter le contrôle
+en Stop the check
+es Parar la prueba
+
+fr Les contrôler
+en Check them
+es Probarlos
+
+fr Le repérer
+en Find it
+es Localizarlo
+
+fr _sur le chargeur.
+en _on the charger.
+es _en el cargador.
+
+fr _Les 7 pods de cristal sont réunis : fais un vœu.
+en _You’ve gathered the 7 dragon pods: make a wish.
+es _Has reunido los 7 pods de dragón: pide un deseo.
+
+fr _Tout va bien.
+en _All good.
+es _Todo bien.
+
+fr _Un autre jeu de pods est allumé tout près : les tiens ne se mélangent pas, mais donne un nom à ton Wi-Fi pour ne pas te tromper.
+en _Another set of pods is switched on nearby: yours won’t mix with it, but name your Wi-Fi so you don’t pick the wrong one.
+es _Hay otro juego de pods encendido muy cerca: los tuyos no se mezclan, pero ponle nombre a tu Wi-Fi para no confundirte.
+
+fr Plein, il dort
+en Full, asleep
+es Lleno, duerme
+
+fr En charge, il dort
+en Charging, asleep
+es Cargando, duerme
+
+fr Éteint ou trop loin
+en Off or too far away
+es Apagado o demasiado lejos
+
+fr Carte seule, pour essayer
+en Bare board, for testing
+es Placa sola, para probar
+
+fr Plein
+en Full
+es Lleno
+
+fr En charge
+en Charging
+es Cargando
+
+fr , il joue branché
+en , playing plugged in
+es , juega enchufado
+
+fr , de côté
+en , set aside
+es , aparte
+
+fr Il mène le jeu
+en It runs the game
+es Dirige el juego
+
+fr , le maître
+en , the master
+es , el maestro
+
+# ---- Pourquoi un pod a démarré
+fr mise sous tension
+en switched on
+es encendido
+
+fr bouton RST
+en RST button
+es botón RST
+
+fr demandé par le programme
+en requested by the program
+es pedido por el programa
+
+fr erreur du programme
+en program error
+es error del programa
+
+fr programme bloqué
+en program stuck
+es programa bloqueado
+
+fr réveil
+en wake-up
+es despertar
+
+fr pile trop faible
+en battery too low
+es batería demasiado baja
+
+fr câble USB
+en USB cable
+es cable USB
+
+fr courant instable
+en unstable power
+es corriente inestable
+
+# ---- La visite médicale
+fr Capteur
+en Sensor
+es Sensor
+
+fr ne répond pas. Vérifie les 8 soudures du GY-291.
+en isn’t answering. Check the 8 solder joints of the GY-291.
+es no responde. Revisa las 8 soldaduras del GY-291.
+
+fr il sent la pesanteur (
+en it feels gravity (
+es nota la gravedad (
+
+fr il répond, mais mesure_
+en it answers, but measures_
+es responde, pero mide_
+
+fr _g au lieu de 1. Refais la visite, pod bien immobile.
+en ~g instead of 1. Run the check-up again with the pod perfectly still.
+es ~g en lugar de 1. Repite la revisión con el pod bien quieto.
+
+fr Vibreur
+en Motor
+es Motor
+
+fr pas mesuré, il faut le capteur
+en not measured, it needs the sensor
+es sin medir, hace falta el sensor
+
+fr le capteur ne sent rien trembler. Vérifie ses 2 fils.
+en the sensor feels no shaking. Check the motor’s 2 wires.
+es el sensor no nota que vibre. Revisa los 2 cables del motor.
+
+fr il tremble bien (
+en it shakes nicely (
+es vibra bien (
+
+fr Lumières
+en Lights
+es Luces
+
+fr pas mesuré, il faut une pile
+en not measured, it needs a battery
+es sin medir, hace falta la batería
+
+fr pas mesuré pendant la charge
+en not measured while charging
+es sin medir durante la carga
+
+fr elles ne prennent aucun courant. Se sont-elles allumées en blanc ?
+en they draw no current. Did they light up white?
+es no consumen corriente. ¿Se han encendido en blanco?
+
+fr elles s’allument (la pile baisse de_
+en they light up (the battery drops by_
+es se encienden (la batería baja_
+
+fr Pile
+en Battery
+es Batería
+
+fr pas de pile
+en no battery
+es sin batería
+
+fr bon signal
+en good signal
+es buena señal
+
+fr signal moyen
+en fair signal
+es señal media
+
+fr _% de messages répétés
+en % of messages repeated
+es ~% de mensajes repetidos
+
+fr , aucun message répété
+en , no message repeated
+es , ningún mensaje repetido
+
+fr Visite en cours…
+en Check-up in progress…
+es Revisión en curso…
+
+fr Recommencer la visite
+en Run the check-up again
+es Repetir la revisión
+
+fr Commencer la visite
+en Start the check-up
+es Empezar la revisión
+
+fr En cours…
+en In progress…
+es En curso…
+
+fr Pas de réponse
+en No answer
+es Sin respuesta
+
+fr En forme
+en In good shape
+es En forma
+
+fr Rapproche-le du maître. S’il a un ancien programme, mets-le à jour d’abord.
+en Move it closer to the master. If it has an old program, update it first.
+es Acércalo al maestro. Si tiene un programa antiguo, actualízalo primero.
+
+fr Tape un pod, même éteint._
+en Tap a pod, even an unlit one._
+es Golpea un pod, aunque esté apagado._
+
+fr Le trait montre ce qu’il faut pour compter
+en The line shows how hard a hit must be to count
+es La raya marca lo mínimo para que cuente
+
+fr , réglé pour chaque pod sur ta table.
+en , set for each pod on your table.
+es , ajustado para cada pod en tu mesa.
+
+fr _trop léger
+en _too light
+es _muy suave
+
+fr Visite terminée. À regarder : pod_
+en Check-up done. Look at: pod_
+es Revisión terminada. Por revisar: pod_
+
+fr Le docteur est passé : tout le monde est en forme.
+en The doctor has been: everyone is in good shape.
+es Ha pasado el médico: todos están en forma.
+
+# ---- La force de frappe et le test de la table
+fr Légère
+en Light
+es Suave
+
+fr Normale
+en Normal
+es Normal
+
+fr Ma table
+en My table
+es Mi mesa
+
+fr Force de frappe
+en Hit strength
+es Fuerza del golpe
+
+fr Que la Force de frappe soit avec toi.
+en May the Force of your hits be with you.
+es Que la Fuerza del golpe te acompañe.
+
+fr la table,_
+en the table,_
+es la mesa,_
+
+fr la table, rien
+en the table, nothing
+es la mesa, nada
+
+fr _; ta tape la plus légère,_
+en ; your lightest tap,_
+es ; tu golpe más suave,_
+
+fr _tapes sur 3
+en _of 3 taps
+es _de 3 golpes
+
+fr _; réglé à_
+en ; set at_
+es ; ajustado a_
+
+fr Le test s’est arrêté : une minute sans une tape.
+en The test has stopped: a minute without a single tap.
+es El test se ha parado: un minuto sin un solo golpe.
+
+fr Tape sur la table, à côté des pods.
+en Knock on the table, next to the pods.
+es Golpea la mesa, al lado de los pods.
+
+fr Maintenant, tape trois fois sur chaque pod.
+en Now tap each pod three times.
+es Ahora da tres golpes a cada pod.
+
+fr C’est réglé.
+en All set.
+es Listo, ajustado.
+
+fr Toc, toc, toc. Penny~?
+en Knock, knock, knock. Penny?
+es Toc, toc, toc. ¿Penny?
+
+fr 1. Tape sur la table
+en 1. Knock on the table
+es 1. Golpea la mesa
+
+fr 2. Tape 3 fois sur chaque pod
+en 2. Tap each pod 3 times
+es 2. Da 3 golpes a cada pod
+
+fr Un coup sur la table fait réagir tes pods ?
+en Does a knock on the table set off your pods?
+es ¿Un golpe en la mesa hace saltar tus pods?
+
+fr Réglé, mais de justesse
+en Set, but only just
+es Ajustado, pero por poco
+
+fr C’est réglé
+en All set
+es Listo, ajustado
+
+fr Réglé sur ta table
+en Tuned to your table
+es Ajustado a tu mesa
+
+fr Ton test est gardé
+en Your test is saved
+es Tu test está guardado
+
+fr À côté des pods, aussi fort que dans le feu de l’action. Un pod passe à l’orange ? Il a réagi, et il se règle. Continue jusqu’à 3 coups sans orange.
+en Next to the pods, as hard as in the heat of the game. A pod turns orange? It reacted, and it is adjusting. Go on until 3 knocks with no orange.
+es Al lado de los pods, tan fuerte como en plena partida. ¿Un pod se pone naranja? Ha reaccionado y se está ajustando. Sigue hasta dar 3 golpes sin naranja.
+
+fr Un par un, comme en jouant. Un pod vert a fini.
+en One by one, as you would when playing. A green pod is done.
+es Uno por uno, como jugando. Un pod verde ya ha terminado.
+
+fr Tu tapes sur la table, puis sur chaque pod, et chacun se règle entre les deux. Ça prend une minute. Pose d’abord les pods là où tu vas jouer.
+en You knock on the table, then tap each pod, and each one sets itself in between. It takes a minute. First put the pods where you’re going to play.
+es Golpeas la mesa, luego cada pod, y cada uno se ajusta entre los dos. Se tarda un minuto. Antes, pon los pods donde vayas a jugar.
+
+fr Un coup sur la table ne compte plus. Une tape sur un pod, si.
+en A knock on the table no longer counts. A tap on a pod does.
+es Un golpe en la mesa ya no cuenta. Un golpe en un pod, sí.
+
+fr Les pods jouent avec la force choisie en bas. « Ma table » reprend le réglage du test.
+en The pods play with the strength chosen below. “My table” goes back to the test setting.
+es Los pods juegan con la fuerza elegida abajo. «Mi mesa» recupera el ajuste del test.
+
+fr en charge, il suivra les autres
+en charging, it will follow the others
+es cargando, seguirá a los demás
+
+fr son capteur ne répond pas
+en its sensor isn’t answering
+es su sensor no responde
+
+fr pas mesuré, il suit les autres
+en not measured, it follows the others
+es sin medir, sigue a los demás
+
+fr Rien senti. Si tu as déjà tapé fort, ta table ne transmet rien : passe à la suite.
+en Nothing felt. If you have already knocked hard, your table passes nothing on: go to the next step.
+es No he notado nada. Si ya has golpeado fuerte, tu mesa no transmite nada: pasa al siguiente paso.
+
+fr J’attends ton premier coup.
+en Waiting for your first knock.
+es Espero tu primer golpe.
+
+fr _: trop léger, la table le secoue autant. Tape plus fort
+en : too light, the table shakes it just as much. Tap harder
+es : muy suave, la mesa lo sacude igual. Golpea más fuerte
+
+fr , ou pose un tapis dessous et recommence.
+en , or put a mat underneath and start again.
+es , o pon una alfombrilla debajo y vuelve a empezar.
+
+fr Sans test, ils gardent le réglage d’usine : 2,5~g pour tous.
+en Without the test, they keep the factory setting: 2.5 g for all.
+es Sin el test, conservan el ajuste de fábrica: 2,5 g para todos.
+
+fr Étape suivante
+en Next step
+es Siguiente paso
+
+fr Terminer
+en Finish
+es Terminar
+
+fr Refaire le test
+en Run the test again
+es Repetir el test
+
+fr Commencer le test
+en Start the test
+es Empezar el test
+
+fr Démo : taper sur la table
+en Demo: knock on the table
+es Demo: golpear la mesa
+
+fr Démo : taper sur un pod
+en Demo: tap a pod
+es Demo: golpear un pod
+
+fr « Normale » est le réglage d’usine, 2,5~g pour tous les pods. « Ma table » vaut pour tous les téléphones.
+en “Normal” is the factory setting, 2.5 g for every pod. “My table” applies to all phones.
+es «Normal» es el ajuste de fábrica, 2,5 g para todos los pods. «Mi mesa» vale para todos los teléfonos.
+
+# ---- La boîte noire
+fr Le maître_
+en The master_
+es El maestro_
+
+fr Le maître a été branché, ou son courant a coupé.
+en The master was plugged in, or its power was cut.
+es El maestro se enchufó, o se le cortó la corriente.
+
+fr Le maître a manqué de courant et a redémarré.
+en The master ran short of power and restarted.
+es Al maestro le faltó corriente y se reinició.
+
+fr Le maître a planté et a redémarré.
+en The master crashed and restarted.
+es El maestro falló y se reinició.
+
+fr Le maître a redémarré.
+en The master restarted.
+es El maestro se reinició.
+
+fr son
+en its
+es su
+avant (p?n+
+
+fr Maître : son
+en Master: its
+es Maestro: su
+
+fr _programme a planté. L’endroit exact est noté.
+en _program crashed. The exact spot is noted.
+es _programa falló. El punto exacto está anotado.
+
+fr son courant a coupé un instant.
+en its power cut out for a moment.
+es se le cortó la corriente un instante.
+
+fr sa pile a faibli d’un coup.
+en its battery suddenly dropped.
+es su batería bajó de golpe.
+
+fr il a redémarré tout seul.
+en it restarted by itself.
+es se reinició solo.
+
+fr perdu en pleine partie
+en lost in the middle of a game
+es perdido en plena partida
+
+fr , après_
+en , after_
+es , tras_
+
+fr _min de marche
+en _min running
+es _min encendido
+
+fr , pile à_
+en , battery at_
+es , batería a_
+
+fr Mise à jour en version_
+en Updated to version_
+es Actualizado a la versión_
+
+fr , ratée pour certains pods
+en , failed for some pods
+es , fallida en algunos pods
+
+fr Ennui n°_
+en Trouble no._
+es Problema n.º_
+
+fr Lecture du journal…
+en Reading the log…
+es Leyendo el registro…
+
+fr après_
+en after_
+es tras_
+
+fr _de marche, date inconnue
+en _running, date unknown
+es _encendido, fecha desconocida
+
+fr Rien du tout. Tout va bien.
+en Nothing at all. All good.
+es Nada de nada. Todo bien.
+
+fr Boîte noire de Coup d’Pod,_
+en Coup d’Pod black box,_
+es Caja negra de Coup d’Pod,_
+
+fr _lignes dans le journal.
+en _lines in the log.
+es _líneas en el registro.
+
+fr Le maître ne répond pas. Rapproche-toi et recommence.
+en The master isn’t answering. Move closer and try again.
+es El maestro no responde. Acércate y vuelve a intentarlo.
+
+fr Copié. Colle-le dans un message.
+en Copied. Paste it into a message.
+es Copiado. Pégalo en un mensaje.
+
+fr Journal copié. Colle-le dans un message.
+en Log copied. Paste it into a message.
+es Registro copiado. Pégalo en un mensaje.
+
+fr Ton téléphone refuse la copie automatique. Appuie longtemps sur ce texte, puis « Tout sélectionner » et « Copier ».
+en Your phone won’t allow automatic copying. Press and hold this text, then “Select all” and “Copy”.
+es Tu teléfono no permite la copia automática. Mantén pulsado este texto y luego «Seleccionar todo» y «Copiar».
+
+# ---- La fiche d'un pod
+fr Pile pleine
+en Battery full
+es Batería llena
+
+fr En charge,_
+en Charging,_
+es Cargando,_
+
+fr Pas de pile
+en No battery
+es Sin batería
+
+fr Pile pleine, débranche-le
+en Battery full, unplug it
+es Batería llena, desenchúfalo
+
+fr Il dort. Débranche-le ou tape dessus pour le réveiller.
+en It’s asleep. Unplug it or tap it to wake it up.
+es Duerme. Desenchúfalo o dale un toque para despertarlo.
+
+fr Tape dessus pour le réveiller.
+en Tap it to wake it up.
+es Dale un toque para despertarlo.
+
+fr Il crée le Wi-Fi et mène le jeu.
+en It creates the Wi-Fi and runs the game.
+es Crea el Wi-Fi y dirige el juego.
+
+fr Une carte seule, pour essayer
+en A bare board, for testing
+es Una placa sola, para probar
+
+fr Pas de capteur ni de pile : le bouton BOOT remplace la tape, et la petite lumière bleue s’allume quand l’anneau s’allumerait.
+en No sensor or battery: the BOOT button stands in for the hit, and the small blue light comes on when the ring would.
+es Sin sensor ni batería: el botón BOOT hace de golpe y la lucecita azul se enciende cuando lo haría el anillo.
+
+fr Programme
+en Program
+es Programa
+
+fr Capteur de tape
+en Hit sensor
+es Sensor de golpes
+
+fr il répond
+en it answers
+es responde
+
+fr , charge rapide
+en , fast charge
+es , carga rápida
+
+fr , charge douce
+en , gentle charge
+es , carga lenta
+
+fr non mesurée
+en not measured
+es sin medir
+
+fr Température de la puce
+en Chip temperature
+es Temperatura del chip
+
+fr , trop chaud
+en , too hot
+es , demasiado caliente
+
+fr Allumé depuis
+en On for
+es Encendido desde hace
+
+fr moins d’une minute
+en less than a minute
+es menos de un minuto
+
+fr Dernier démarrage
+en Last start
+es Último arranque
+
+fr Mémoire libre
+en Free memory
+es Memoria libre
+
+fr Messages répétés
+en Repeated messages
+es Mensajes repetidos
+
+fr _(au pire_
+en _(lowest_
+es _(mínimo_
+
+fr Place du programme
+en Program size
+es Tamaño del programa
+
+fr Retard en jeu
+en Delay in play
+es Retraso en juego
+
+fr _ms au pire
+en _ms at worst
+es _ms como máximo
+
+fr joue une partie pour le mesurer
+en play a game to measure it
+es juega una partida para medirlo
+
+fr _téléphones
+en _phones
+es _teléfonos
+
+fr _téléphone
+en _phone
+es _teléfono
+
+fr Puce
+en Chip
+es Chip
+
+fr Parties gardées
+en Games kept
+es Partidas guardadas
+
+fr Capteur relancé
+en Sensor restarted
+es Sensor reiniciado
+
+fr Touches reçues
+en Hits received
+es Toques recibidos
+
+fr Adresse radio
+en Radio address
+es Dirección de radio
+
+fr Allume-le pour lire sa carte.
+en Switch it on to read its board.
+es Enciéndelo para leer su placa.
+
+fr Arrêter l’essai
+en Stop the test
+es Parar la prueba
+
+fr Tester la liaison
+en Test the link
+es Probar la conexión
+
+fr Mesure en cours…
+en Measuring…
+es Midiendo…
+
+fr Parfaite
+en Perfect
+es Perfecta
+
+fr Bonne
+en Good
+es Buena
+
+fr Limite
+en Borderline
+es Justa
+
+fr Mauvaise
+en Poor
+es Mala
+
+fr Tous les messages arrivent du premier coup
+en Every message gets through first time
+es Todos los mensajes llegan a la primera
+
+fr _messages sur 100 arrivent du premier coup
+en _messages out of 100 get through first time
+es _de cada 100 mensajes llegan a la primera
+
+fr Déplace le pod et regarde.
+en Move the pod and watch.
+es Mueve el pod y mira.
+
+fr Les autres sont répétés : tu ne verras rien.
+en The others are repeated: you won’t notice.
+es Los demás se repiten: no notarás nada.
+
+fr Les autres sont répétés, mais rapproche-le un peu.
+en The others are repeated, but move it a bit closer.
+es Los demás se repiten, pero acércalo un poco.
+
+# ---- Jouer sans téléphone
+fr Tape 3 fois de suite, vite, sur un pod éteint. Sa couronne montre un trait : c’est le jeu 1.
+en Tap an unlit pod 3 times in a row, quickly. Its ring shows one bar: that’s game 1.
+es Da 3 toques seguidos y rápidos a un pod sin luz. Su anillo muestra una raya: es el juego 1.
+
+fr Une tape, un trait de plus : le jeu suivant. Ne touche plus pendant 3 secondes : c’est parti, avec tous les pods allumés.
+en One tap, one more bar: the next game. Hands off for 3 seconds: off you go, with every pod that is switched on.
+es Un toque, una raya más: el juego siguiente. No toques nada durante 3 segundos: empieza la partida, con todos los pods encendidos.
+
+fr , à deux
+en , two players
+es , para dos
+
+fr Tout blanc : éteindre tous les pods
+en All white: switch off every pod
+es Todo blanco: apagar todos los pods
+
+fr À la fin, ce pod montre tes points : une LED chacun, une blanche toutes les dix. À deux, la couleur qui prend le plus de place a gagné. Arc-en-ciel : nouveau record. Une tape, et tu choisis la suite.
+en At the end, that pod shows your points: one LED each, a white one every ten. With two players, the colour that takes up the most room has won. Rainbow: new record. One tap, and you choose what’s next.
+es Al final, ese pod muestra tus puntos: un LED por punto, uno blanco cada diez. Con dos jugadores, gana el color que ocupa más sitio. Arcoíris: nuevo récord. Un toque y eliges qué viene después.
+
+fr Pas pendant la charge. Violet qui clignote : le pod maître dort, tape-le pour le réveiller. Téléphone en panne ? Les pods s’en remettront.
+en Not while charging. Flashing purple: the master pod is asleep, tap it to wake it up. Phone dead? The pods will get over it.
+es No durante la carga. Violeta intermitente: el pod maestro duerme, dale un toque para despertarlo. ¿Teléfono sin batería? Los pods lo superarán.
+
+# ---- Choisir et régler une partie
+fr Défi du jour
+en Daily challenge
+es Reto del día
+
+fr Séance
+en Session
+es Sesión
+
+fr Au hasard
+en Random
+es Al azar
+
+fr Recommencer
+en Start again
+es Empezar de nuevo
+
+fr Tracer un autre circuit
+en Draw another circuit
+es Trazar otro circuito
+
+fr Tracer mon circuit
+en Draw my circuit
+es Trazar mi circuito
+
+fr Annuler
+en Cancel
+es Cancelar
+
+fr Revenir à 1, 2, 3…
+en Back to 1, 2, 3…
+es Volver a 1, 2, 3…
+
+fr Durée
+en Duration
+es Duración
+
+fr Temps pour l’éteindre
+en Time to put it out
+es Tiempo para apagarla
+
+fr Compte à rebours
+en Countdown
+es Cuenta atrás
+
+fr Les deux
+en Both
+es Ambos
+
+fr LED par LED
+en LED by LED
+es LED a LED
+
+fr De plus en plus court
+en Shorter and shorter
+es Cada vez más corto
+
+fr Points pour gagner
+en Points to win
+es Puntos para ganar
+
+fr Vies
+en Lives
+es Vidas
+
+fr Lumière
+en Light
+es Luz
+
+fr Vitesse du clignotement
+en Blink speed
+es Velocidad de parpadeo
+
+fr Temps limite par pod
+en Time limit per pod
+es Tiempo límite por pod
+
+fr Pause entre deux pods
+en Pause between pods
+es Pausa entre pods
+
+fr Pause surprise, plus ou moins longue
+en Surprise pause, longer or shorter
+es Pausa sorpresa, más o menos larga
+
+fr Fais-moi courir : choisir les pods éloignés
+en Make me run: pick the far-off pods
+es Hazme correr: elegir los pods lejanos
+
+# ---- Séances, défi du jour, tournoi
+fr Échauffement
+en Warm-up
+es Calentamiento
+
+fr Pour se réveiller en douceur.
+en To wake up gently.
+es Para despertar poco a poco.
+
+fr Vitesse
+en Speed
+es Velocidad
+
+fr Court et nerveux. Pods à portée de main.
+en Short and sharp. Pods within reach.
+es Corto e intenso. Pods al alcance de la mano.
+
+fr Éparpille les pods, et cours.
+en Scatter the pods, and run.
+es Reparte los pods y corre.
+
+fr Défi du jour :_
+en Daily challenge:_
+es Reto del día:_
+
+fr Que le meilleur gagne
+en May the best player win
+es Que gane el mejor
+
+fr _30 secondes, niveau normal.
+en _30 seconds, normal level.
+es _30 segundos, nivel normal.
+
+fr _Niveau normal.
+en _Normal level.
+es _Nivel normal.
+
+fr _épreuves,_
+en _events,_
+es _pruebas,_
+
+fr _épreuve,_
+en _event,_
+es _prueba,_
+
+fr _minutes environ.
+en _minutes or so.
+es _minutos más o menos.
+
+fr Chacun son tour, à toutes les épreuves. Le podium à la fin.
+en Everyone takes a turn at every event. Podium at the end.
+es Cada uno en su turno, en todas las pruebas. El podio, al final.
+
+fr Aujourd’hui :_
+en Today:_
+es Hoy:_
+
+fr Les trois étoiles ! Reviens demain._
+en All three stars! Come back tomorrow._
+es ¡Las tres estrellas! Vuelve mañana._
+
+fr En tête :_
+en In the lead:_
+es En cabeza:_
+
+fr _jours de suite réussis.
+en _days in a row completed.
+es _días seguidos superados.
+
+fr Repos
+en Rest
+es Descanso
+
+fr En tout,_
+en In all,_
+es En total,_
+
+fr _minutes environ. La voix annonce chaque jeu.
+en _minutes or so. The voice announces each game.
+es _minutos más o menos. La voz anuncia cada juego.
+
+fr Ajouter des joueurs
+en Add players
+es Añadir jugadores
+
+fr Nouveau joueur
+en New player
+es Nuevo jugador
+
+fr Durée de chaque épreuve
+en Length of each event
+es Duración de cada prueba
+
+fr Joueur_
+en Player_
+es Jugador_
+
+fr Facile
+en Easy
+es Fácil
+
+fr Difficile
+en Hard
+es Difícil
+
+fr Perso
+en Custom
+es A medida
+
+fr _ne sent pas les tapes. Touche-le sur le terrain pour l’enlever.
+en _can’t feel hits. Tap it on the court to remove it.
+es _no nota los golpes. Tócalo en la pista para quitarlo.
+
+fr Choisis au moins deux joueurs.
+en Choose at least two players.
+es Elige al menos dos jugadores.
+
+fr Choisis au moins une épreuve, ou touche le dé.
+en Choose at least one event, or tap the dice.
+es Elige al menos una prueba o toca el dado.
+
+fr Il faut_
+en You need_
+es Necesitas_
+
+fr , tu en as_
+en , you have_
+es , tienes_
+
+fr _sur le chargeur : débranche le câble.
+en _on the charger: unplug the cable.
+es _en el cargador: desenchufa el cable.
+
+fr _pods jouent
+en _pods in play
+es _pods juegan
+
+fr _pod joue
+en _pod in play
+es _pod juega
+
+fr . Carte sans capteur : le bouton BOOT remplace la tape, la lumière bleue remplace l’anneau.
+en . Board without a sensor: the BOOT button stands in for the hit, the blue light for the ring.
+es . Placa sin sensor: el botón BOOT hace de golpe y la luz azul, de anillo.
+
+fr . Touche un pod du terrain pour l’enlever ou le remettre.
+en . Tap a pod on the court to remove it or put it back.
+es . Toca un pod de la pista para quitarlo o volver a ponerlo.
+
+fr Touche au moins deux pods.
+en Tap at least two pods.
+es Toca al menos dos pods.
+
+fr Ton circuit est prêt :_
+en Your circuit is ready:_
+es Tu circuito está listo:_
+
+fr _étapes, puis on recommence.
+en _steps, then it starts over.
+es _pasos y vuelta a empezar.
+
+fr Pile faible, pod_
+en Low battery, pod_
+es Batería baja, pod_
+
+fr _: il peut s’éteindre pendant la partie.
+en : it may switch off during the game.
+es : puede apagarse durante la partida.
+
+fr Au tour de_
+en Next up:_
+es Turno de_
+
+fr Repos. Ensuite :_
+en Rest. Next:_
+es Descanso. Después:_
+
+fr Égalité ! On joue la belle. Au tour de_
+en It’s a tie! Time for the decider. Next up:_
+es ¡Empate! Jugamos el desempate. Turno de_
+
+fr Victoire de_
+en Victory for_
+es ¡Victoria de_
+
+fr Séance terminée. Bravo !
+en Session complete. Well done!
+es Sesión terminada. ¡Bravo!
+
+fr Dix secondes
+en Ten seconds
+es Diez segundos
+
+fr Même après la belle. Impossible à départager.
+en Even after the decider. Nothing can separate them.
+es Incluso tras el desempate. No hay manera.
+
+fr Le PODium est à toi.
+en The PODium is yours.
+es El PODio es tuyo.
+
+fr La belle
+en Decider
+es Desempate
+
+fr En tête !
+en In the lead!
+es ¡En cabeza!
+
+fr Égalité ! La belle :_
+en It’s a tie! Decider:_
+es ¡Empate! Desempate:_
+
+fr Épreuve_
+en Event_
+es Prueba_
+
+fr Classement général
+en Overall standings
+es Clasificación general
+
+fr Passer son tour
+en Skip this turn
+es Pasar turno
+
+fr Arrêter le tournoi
+en Stop the tournament
+es Parar el torneo
+
+fr _: terminé
+en : done
+es : terminada
+
+fr ms en moyenne
+en ms on average
+es ms de media
+
+fr Bois un coup. De l’eau, hein.
+en Have a drink. Water, obviously.
+es Bebe algo. Agua, claro.
+
+fr Repos, puis_
+en Rest, then_
+es Descanso y luego_
+
+fr Arrêter la séance
+en Stop the session
+es Parar la sesión
+
+# ---- Titres des feuilles
+fr Règles du jeu
+en Rules of the game
+es Reglas del juego
+
+fr Réglages de la partie
+en Game settings
+es Ajustes de la partida
+
+fr Jouer sans téléphone
+en Play without a phone
+es Jugar sin teléfono
+
+fr Essayer une lumière
+en Try a light
+es Probar una luz
+
+fr Inviter un autre téléphone
+en Invite another phone
+es Invitar a otro teléfono
+
+fr Nom et mot de passe
+en Name and password
+es Nombre y contraseña
+
+fr Mettre à jour les pods
+en Update the pods
+es Actualizar los pods
+
+fr Tes jeux
+en Your games
+es Tus juegos
+
+fr Touches par pod
+en Hits per pod
+es Toques por pod
+
+fr Trophées
+en Trophies
+es Trofeos
+
+fr Dernières parties
+en Latest games
+es Últimas partidas
+
+fr Ta partie en image
+en Your game as a picture
+es Tu partida en imagen
+
+fr Le jeu sur l’écran d’accueil
+en Put the game on your home screen
+es El juego en la pantalla de inicio
+
+fr Visite médicale
+en Check-up
+es Revisión médica
+
+fr Test de la table
+en Table test
+es Test de la mesa
+
+fr Boîte noire
+en Black box
+es Caja negra
+
+# ---- Scores
+fr pod retenu
+en pod remembered
+es pod recordado
+
+fr pods retenus
+en pods remembered
+es pods recordados
+
+fr mèche
+en fuse
+es mecha
+
+fr mèches
+en fuses
+es mechas
+
+fr Égalité
+en Tie
+es Empate
+
+fr Bleu gagne
+en Blue wins
+es Azul gana
+
+fr Orange gagne
+en Orange wins
+es Naranja gana
+
+fr ms au mieux
+en ms at best
+es ms el mejor
+
+fr meilleure vague
+en best wave
+es mejor oleada
+
+fr meilleure paire
+en best pair
+es mejor par
+
+fr ratés
+en missed
+es fallos
+
+fr raté
+en missed
+es fallo
+
+fr faux départs
+en false starts
+es salidas nulas
+
+fr faux départ
+en false start
+es salida nula
+
+fr _d’affilée, et_
+en _in a row,_
+es _seguidos,_
+
+fr _d’avance
+en _ahead of
+es _por delante de
+
+fr à égalité
+en level with
+es igualando
+
+fr _sur ton record
+en _your record
+es _tu récord
+
+fr _d’avance sur ton record
+en _ahead of your record
+es _por delante de tu récord
+
+fr _de retard sur ton record
+en _behind your record
+es _por detrás de tu récord
+
+fr À égalité avec ton record
+en Level with your record
+es Igualado con tu récord
+
+fr Regarde bien les pods.
+en Watch the pods closely.
+es Mira bien los pods.
+
+fr À toi !
+en Your turn!
+es ¡Te toca!
+
+fr Regarde la suite…
+en Watch the sequence…
+es Mira la secuencia…
+
+fr Le meilleur du jour :_
+en Best of the day:_
+es Lo mejor del día:_
+
+fr Changer de jeu
+en Change game
+es Cambiar de juego
+
+fr Détails
+en Details
+es Detalles
+
+fr Image
+en Picture
+es Imagen
+
+fr Bravo !
+en Well done!
+es ¡Bravo!
+
+fr Tout éteindre
+en Switch everything off
+es Apagar todo
+
+fr Tape 3 fois sur un pod
+en Tap a pod 3 times
+es Da 3 toques a un pod
+
+fr Prépare-toi
+en Get ready
+es Prepárate
+
+fr _pour gagner
+en _to win
+es _para ganar
+
+# ---- Les petites phrases de fin de partie
+fr 42 : la réponse à la grande question sur la vie, l’univers et les pods.
+en 42: the answer to the ultimate question of life, the universe and pods.
+es 42: la respuesta a la gran pregunta sobre la vida, el universo y los pods.
+
+fr T’as vraiment pas d’pod.
+en Oh, for pod’s sake.
+es Ni un triste pod.
+
+fr Fanny ! Le perdant offre sa tournée.
+en Whitewash! The loser buys the drinks.
+es ¡Rosco! Quien pierde, invita.
+
+fr Le perdant quitte la ville avant midi.
+en The loser leaves town before noon.
+es Quien pierde abandona el pueblo antes del mediodía.
+
+fr C’était le fil bleu.
+en It was the blue wire.
+es Era el cable azul.
+
+fr Game over. Insère une pièce.
+en Game over. Insert coin.
+es Game over. Inserta una moneda.
+
+fr Une vraie mémoire d’éléphant.
+en A memory like an elephant.
+es Toda una memoria de elefante.
+
+fr Dory, c’est toi ?
+en Dory, is that you?
+es Dory, ¿eres tú?
+
+fr Le code de la route, ça te parle ?
+en Ever heard of the Highway Code?
+es ¿Te suena el código de circulación?
+
+fr Un pour tous, tous pour un !
+en One for all, all for one!
+es ¡Uno para todos y todos para uno!
+
+fr Ça sent le roussi.
+en Something’s burning.
+es Huele a chamusquina.
+
+fr Pas une étincelle. Les pompiers recrutent.
+en Not a spark. The fire brigade is hiring.
+es Ni una chispa. Los bomberos buscan gente.
+
+fr Tu étais de mèche avec le pod, avoue.
+en You and the pod were in cahoots, admit it.
+es Ibas a medias con el pod, confiesa.
+
+fr Lucky Luke a appelé, il veut sa place.
+en Lucky Luke called, he wants his job back.
+es Ha llamado Lucky Luke: quiere recuperar su puesto.
+
+fr Le paresseux de Zootopie t’a battu.
+en The sloth from Zootopia beat you.
+es Te ha ganado el perezoso de Zootopia.
+
+fr sans date
+en no date
+es sin fecha
+
+# ---- Les niveaux : des mots où l'on entend « pod »
+fr Pod de terre
+en Couch podato
+es Gasterópodo
+
+fr Pod de départ
+en Flower pod
+es Podólogo
+
+fr Pod de colle
+en Teapod
+es Trípode
+
+fr Pod de confiture
+en Podluck
+es Cefalópodo
+
+fr Pod d’échappement
+en Hot pod
+es Miriápodo
+
+fr Pod aux roses
+en Melting pod
+es Podenco
+
+fr Pod-au-feu
+en Jackpod
+es Rey del podio
+
+fr Pod de fer
+en Pod of gold
+es Poderoso
+
+fr Coup de maître
+en The Podfather
+es Todopoderoso
+
+# ---- Les décors du terrain
+fr Gymnase
+en Gym
+es Gimnasio
+
+fr Parquet
+en Parquet
+es Parqué
+
+fr Pelouse
+en Grass
+es Césped
+
+fr Bitume
+en Tarmac
+es Asfalto
+
+fr Espace
+en Space
+es Espacio
+
+fr _: au niveau_
+en : at level_
+es : en el nivel_
+
+fr , à débloquer
+en , locked
+es , por desbloquear
+
+fr Décor du terrain
+en Look of the court
+es Aspecto de la pista
+
+# ---- Progrès
+fr Rapidité
+en Speed
+es Rapidez
+
+fr Ton temps moyen à chaque partie de Réflexe. Plus c’est bas, mieux c’est.
+en Your average time in each game of Reflex. The lower, the better.
+es Tu tiempo medio en cada partida de Reflejos. Cuanto más bajo, mejor.
+
+fr Ta plus longue suite à chaque partie de Mémoire.
+en Your longest sequence in each game of Memory.
+es Tu secuencia más larga en cada partida de Memoria.
+
+fr Précision
+en Accuracy
+es Precisión
+
+fr Tes bons choix à Leurre rouge, Feu vert et Bonne couleur.
+en Your right choices in Red herring, Green light and Right colour.
+es Tus aciertos en Trampa roja, Luz verde y Color correcto.
+
+fr Résistance
+en Stamina
+es Resistencia
+
+fr Ton score à chaque partie de Survie.
+en Your score in each game of Survival.
+es Tu puntuación en cada partida de Supervivencia.
+
+# ---- Les trophées
+fr Premier coup
+en First strike
+es Primer toque
+
+fr Finis une partie
+en Finish a game
+es Termina una partida
+
+fr Plus vite que ton ombre
+en Faster than your shadow
+es Más rápido que tu sombra
+
+fr Moins de 300 ms de moyenne à Réflexe
+en Average under 300 ms in Reflex
+es Media de menos de 300 ms en Reflejos
+
+fr Mémoire d’éléphant
+en Memory like an elephant
+es Memoria de elefante
+
+fr Une suite de 8 pods à Mémoire
+en A sequence of 8 pods in Memory
+es Una secuencia de 8 pods en Memoria
+
+fr Sans une faute
+en Flawless
+es Sin un fallo
+
+fr 15 bons choix et aucune erreur à Leurre rouge
+en 15 right choices and no mistake in Red herring
+es 15 aciertos y ningún error en Trampa roja
+
+fr Démineur
+en Minesweeper
+es Buscaminas
+
+fr 20 bombes en une partie
+en 20 bombs in one game
+es 20 bombas en una partida
+
+fr La grande réponse
+en The Answer
+es La gran respuesta
+
+fr Un score de 42 pile
+en A score of exactly 42
+es Una puntuación de 42 exactos
+
+fr Pompier de service
+en Firefighter on duty
+es Bombero de guardia
+
+fr 15 mèches éteintes sans en rater une
+en 15 fuses put out without missing one
+es 15 mechas apagadas sin fallar ninguna
+
+fr Trois étoiles
+en Three stars
+es Tres estrellas
+
+fr Réussis un défi du jour en entier
+en Complete a daily challenge
+es Completa un reto del día
+
+fr Touche-à-tout
+en Jack of all pods
+es Todoterreno
+
+fr Essaie les 16 jeux
+en Try all 16 games
+es Prueba los 16 juegos
+
+fr Main verte
+en Green thumb
+es Mano verde
+
+fr Joue 7 jours de suite
+en Play 7 days in a row
+es Juega 7 días seguidos
+
+fr Couche-tard
+en Night owl
+es Ave nocturna
+
+fr Joue entre minuit et 5 h
+en Play between midnight and 5 am
+es Juega entre medianoche y las 5
+
+fr Marathon
+en Marathon
+es Maratón
+
+fr 1 heure de jeu en tout
+en 1 hour of play in all
+es 1 hora de juego en total
+
+fr Fanny
+en Whitewash
+es Rosco
+
+fr Gagne un Ping-pong sans perdre un point
+en Win a Ping-pong without losing a point
+es Gana un Ping-pong sin perder un punto
+
+fr Fini !_
+en Done!_
+es ¡Fin!_
+
+fr Niveau_
+en Level_
+es Nivel_
+
+fr Nouveau décor :_
+en New court:_
+es Nueva pista:_
+
+fr . Il t’attend dans Réglages.
+en . It’s waiting for you in Settings.
+es . Te espera en Ajustes.
+
+fr Partie arrêtée : elle ne compte pas.
+en Game stopped: it doesn’t count.
+es Partida parada: no cuenta.
+
+fr Trophée gagné :_
+en Trophy won:_
+es Trofeo ganado:_
+
+fr Nouveau record, l’ancien était de_
+en New record, the old one was_
+es Nuevo récord, el anterior era de_
+
+fr _Nouveau record !
+en _New record!
+es _¡Nuevo récord!
+
+fr . À battre :_
+en . To beat:_
+es . A batir:_
+
+fr _C’est ton record !
+en _It’s your record!
+es _¡Es tu récord!
+
+fr Ton record :_
+en Your record:_
+es Tu récord:_
+
+fr À battre :_
+en To beat:_
+es A batir:_
+
+fr Record avec ces réglages :_
+en Record with these settings:_
+es Récord con estos ajustes:_
+
+fr Stable depuis tes débuts
+en Steady since your first games
+es Estable desde tus comienzos
+
+fr plus rapide
+en faster
+es más rápido
+
+fr plus lent
+en slower
+es más lento
+
+fr _qu’à tes débuts
+en _than in your first games
+es _que en tus comienzos
+
+fr _de plus
+en _more
+es _más
+
+fr _de moins
+en _fewer
+es _menos
+
+fr _Un point par partie, la ligne montre la tendance.
+en _One dot per game, the line shows the trend.
+es _Un punto por partida; la línea muestra la tendencia.
+
+fr Jouer à_
+en Play_
+es Jugar a_
+
+fr Entre vous
+en Head to head
+es Cara a cara
+
+fr _jours joués
+en _days played
+es _días jugados
+
+fr _jour joué
+en _day played
+es _día jugado
+
+fr _en 16 semaines. Le plus chargé :_
+en _in 16 weeks. The busiest:_
+es _en 16 semanas. El más intenso:_
+
+fr _Touche une case pour voir le jour.
+en _Tap a square to see the day.
+es _Toca una casilla para ver el día.
+
+fr Tes parties sans téléphone n’ont pas encore de date. Les prochaines en auront une.
+en Your phone-free games have no date yet. The next ones will.
+es Tus partidas sin teléfono aún no tienen fecha. Las próximas sí la tendrán.
+
+fr Dernière partie :_
+en Last game:_
+es Última partida:_
+
+fr Garder l’image de cette partie
+en Save a picture of this game
+es Guardar la imagen de esta partida
+
+fr Temps de chaque touche, en ms
+en Time of each hit, in ms
+es Tiempo de cada toque, en ms
+
+fr Temps moyen par pod
+en Average time per pod
+es Tiempo medio por pod
+
+fr Tu es le plus lent sur le pod_
+en You’re slowest on pod_
+es Tardas más en el pod_
+
+fr _: travaille ce côté.
+en : work on that side.
+es : trabaja ese lado.
+
+fr Progrès
+en Progress
+es Progreso
+
+fr Tout le monde
+en Everyone
+es Todos
+
+fr _n’a pas encore joué. Choisis son nom en haut du terrain avant de démarrer.
+en _hasn’t played yet. Pick that name at the top of the court before starting.
+es _aún no ha jugado. Elige su nombre arriba de la pista antes de empezar.
+
+fr Joue une partie : ta vitesse, ta mémoire, tes records et tes trophées s’affichent ici.
+en Play a game: your speed, memory, records and trophies will show up here.
+es Juega una partida: aquí aparecerán tu velocidad, tu memoria, tus récords y tus trofeos.
+
+fr Au sommet.
+en At the top.
+es En la cima.
+
+fr de jeu
+en played
+es de juego
+
+fr jours de suite
+en days in a row
+es días seguidos
+
+fr jour de suite
+en day in a row
+es día seguido
+
+fr Son évolution
+en Their progress
+es Su evolución
+
+fr Ton évolution
+en Your progress
+es Tu evolución
+
+fr Ses jours de jeu
+en Days they played
+es Sus días de juego
+
+fr Quand tu joues
+en When you play
+es Cuándo juegas
+
+fr Meilleur :_
+en Best:_
+es Mejor:_
+
+fr _prend le plus de coups. Pense à le remercier.
+en _takes the most hits. Remember to thank it.
+es _se lleva más golpes que nadie. Acuérdate de darle las gracias.
+
+fr . Gagné !
+en . Won!
+es . ¡Conseguido!
+
+fr Sans téléphone
+en No phone
+es Sin teléfono
+
+fr arrêtée
+en stopped
+es parada
+
+fr En détail
+en In detail
+es En detalle
+
+fr Le pod maître garde les 240 dernières parties, tous joueurs confondus.
+en The master pod keeps the last 240 games, all players together.
+es El pod maestro guarda las últimas 240 partidas, de todos los jugadores.
+
+fr Tout remettre à zéro
+en Reset everything
+es Ponerlo todo a cero
+
+fr Toucher encore pour tout effacer
+en Tap again to erase everything
+es Toca otra vez para borrarlo todo
+
+fr Touche_
+en Hit_
+es Toque_
+
+fr _ms en moyenne
+en _ms on average
+es _ms de media
+
+fr , nouveau record
+en , new record
+es , nuevo récord
+
+fr Enregistrer l’image
+en Save the picture
+es Guardar la imagen
+
+fr Ou garde le doigt appuyé sur l’image pour la copier ou l’envoyer. La couronne, ce sont tes temps : plus un trait est long, plus tu étais rapide.
+en Or press and hold the picture to copy or send it. The ring is your times: the longer the bar, the faster you were.
+es O mantén el dedo sobre la imagen para copiarla o enviarla. El anillo son tus tiempos: cuanto más larga es la raya, más rápido ibas.
+
+# ---- Réglages
+fr Sons du téléphone
+en Phone sounds
+es Sonidos del teléfono
+
+fr Aucun
+en None
+es Ninguno
+
+fr Les sons
+en Sounds
+es Sonidos
+
+fr Et la voix
+en And voice
+es Y la voz
+
+fr Garder l’écran allumé en jeu
+en Keep the screen on during play
+es Mantener la pantalla encendida en juego
+
+fr Sur iPhone, ça peut mettre ta musique en pause.
+en On iPhone, this may pause your music.
+es En iPhone, esto puede pausar tu música.
+
+fr Luminosité
+en Brightness
+es Brillo
+
+fr 100 % pour jouer en plein soleil. À la maison, 30 % suffisent : la pile dure plus longtemps et tes yeux te disent merci.
+en 100% for playing in full sun. At home, 30% is enough: the battery lasts longer and your eyes will thank you.
+es 100 % para jugar a pleno sol. En casa basta con el 30 %: la batería dura más y tus ojos te lo agradecen.
+
+fr Vibration
+en Vibration
+es Vibración
+
+fr Aucune
+en None
+es Ninguna
+
+fr Douce
+en Soft
+es Suave
+
+fr Forte
+en Strong
+es Fuerte
+avant [180,
+
+fr Portée radio
+en Radio range
+es Alcance de radio
+
+fr Loin
+en Far
+es Lejos
+
+fr Très loin
+en Very far
+es Muy lejos
+
+fr Plus loin use plus la pile. Si des pods décrochent, reviens à Normale.
+en Going further uses more battery. If pods drop out, go back to Normal.
+es Más lejos gasta más batería. Si se pierden pods, vuelve a Normal.
+
+fr Mise en veille après
+en Sleep after
+es Dormir después de
+
+fr Les pods en charge jouent aussi
+en Charging pods play too
+es Los pods que cargan también juegan
+
+fr Couleurs pour daltoniens
+en Colour-blind friendly
+es Colores para daltónicos
+
+fr Le vert devient blanc, et les jeux de couleurs n’utilisent que des teintes faciles à distinguer.
+en Green turns white, and the colour games only use shades that are easy to tell apart.
+es El verde pasa a blanco y los juegos de colores solo usan tonos fáciles de distinguir.
+
+fr C’est fait. Reconnecte ton téléphone au Wi-Fi «_
+en Done. Reconnect your phone to the Wi-Fi “
+es Hecho. Vuelve a conectar tu teléfono al Wi-Fi «
+
+fr Arrête d’abord la partie.
+en Stop the game first.
+es Para primero la partida.
+
+fr _clignote en blanc et vibre.
+en _is flashing white and buzzing.
+es _parpadea en blanco y vibra.
+
+fr Vert : tout va bien. Orange : à recharger. Rouge qui clignote : capteur ou programme à vérifier. Violet qui clignote : signal faible ou redémarrage. Plus l’anneau est rempli, plus la pile est pleine.
+en Green: all good. Orange: needs charging. Flashing red: check the sensor or the program. Flashing purple: weak signal or restart. The fuller the ring, the fuller the battery.
+es Verde: todo bien. Naranja: hay que cargarlo. Rojo intermitente: revisa el sensor o el programa. Violeta intermitente: señal débil o reinicio. Cuanto más lleno está el anillo, más llena está la batería.
+
+fr Chaque pod a sa couleur pendant 20 secondes, la même que dans la liste.
+en Each pod shows its own colour for 20 seconds, the same as in the list.
+es Cada pod muestra su color durante 20 segundos, el mismo que en la lista.
+
+fr Code à scanner pour rejoindre le Wi-Fi du jeu
+en Code to scan to join the game’s Wi-Fi
+es Código para escanear y unirse al Wi-Fi del juego
+
+fr Nom et mot de passe trop longs pour un code.
+en Name and password too long for a code.
+es Nombre y contraseña demasiado largos para un código.
+
+fr Mot de passe :_
+en Password:_
+es Contraseña:_
+
+fr Scanne avec l’appareil photo, puis ouvre 192.168.4.1
+en Scan with the camera, then open 192.168.4.1
+es Escanea con la cámara y abre 192.168.4.1
+
+fr Éteindre tous les pods ? Il faudra deux tapes rapides sur chacun pour les rallumer.
+en Switch off all the pods? It takes two quick taps on each one to switch it back on.
+es ¿Apagar todos los pods? Harán falta dos toques rápidos en cada uno para volver a encenderlos.
+
+fr _La carte sans capteur, elle, se rallume en la débranchant.
+en _The board without a sensor comes back on when you unplug it and plug it back in.
+es _La placa sin sensor se enciende al desenchufarla y volver a enchufarla.
+
+fr Bonne nuit, les pods.
+en Good night, pods.
+es Buenas noches, pods.
+
+fr Ce pod ne sera plus le maître, et son Wi-Fi va disparaître. Dix secondes après, tape 10 fois de suite sur le pod de ton choix : il prendra sa place. On continue ?
+en This pod will no longer be the master, and its Wi-Fi will disappear. Ten seconds later, tap the pod of your choice 10 times in a row: it will take over. Go ahead?
+es Este pod dejará de ser el maestro y su Wi-Fi desaparecerá. Diez segundos después, da 10 toques seguidos al pod que quieras: ocupará su lugar. ¿Seguimos?
+
+fr Choisis le nouveau maître : 10 tapes de suite.
+en Choose the new master: 10 taps in a row.
+es Elige el nuevo maestro: 10 toques seguidos.
+
+# ---- Mettre à jour les pods
+fr À jour
+en Up to date
+es Al día
+
+fr Se prépare
+en Getting ready
+es Preparándose
+
+fr Reçu, il attend les autres
+en Received, waiting for the others
+es Recibido, espera a los demás
+
+fr C’est bon, il redémarre
+en All good, restarting
+es Todo bien, se reinicia
+
+fr Raté : il garde son programme
+en Failed: it keeps its program
+es Fallido: conserva su programa
+
+fr Il ne répond plus
+en It stopped answering
+es Ya no responde
+
+fr Trop ancien : une dernière fois par câble USB
+en Too old: one last time by USB cable
+es Demasiado antiguo: una última vez por cable USB
+
+fr Éteint : il restera sur l’ancien
+en Off: it will stay on the old one
+es Apagado: se quedará con el antiguo
+
+fr Envoi au pod maître :_
+en Sending to the master pod:_
+es Enviando al pod maestro:_
+
+fr _%. Garde cette page ouverte.
+en %. Keep this page open.
+es _%. Deja esta página abierta.
+
+fr Le maître vérifie le fichier…
+en The master is checking the file…
+es El maestro comprueba el archivo…
+
+fr Les pods se préparent…
+en The pods are getting ready…
+es Los pods se preparan…
+
+fr Les pods reçoivent le programme. Laisse-les allumés, près du maître.
+en The pods are receiving the program. Leave them on, close to the master.
+es Los pods reciben el programa. Déjalos encendidos y cerca del maestro.
+
+fr Les pods changent de programme…
+en The pods are switching programs…
+es Los pods cambian de programa…
+
+fr Le maître n’a pas pu changer de programme. Recommence.
+en The master couldn’t switch programs. Try again.
+es El maestro no ha podido cambiar de programa. Vuelve a intentarlo.
+
+fr Terminé, sauf pour le pod_
+en Done, except for pod_
+es Terminado, salvo el pod_
+
+fr Terminé.
+en Done.
+es Terminado.
+
+fr _Le maître redémarre : reconnecte-toi à son Wi-Fi si la page ne revient pas.
+en _The master is restarting: reconnect to its Wi-Fi if the page doesn’t come back.
+es _El maestro se reinicia: reconéctate a su Wi-Fi si la página no vuelve.
+
+fr Choisis le fichier mise_a_jour.bin. Les pods allumés le reçoivent d’abord, puis le maître.
+en Choose the file mise_a_jour.bin. The pods that are on get it first, then the master.
+es Elige el archivo mise_a_jour.bin. Primero lo reciben los pods encendidos y después el maestro.
+
+fr Reçoit :_
+en Receiving:_
+es Recibiendo:_
+
+fr Il passera en dernier
+en It goes last
+es Irá el último
+
+fr Il redémarre
+en Restarting
+es Se reinicia
+
+fr Version_
+en Version_
+es Versión_
+
+fr , en retard
+en , out of date
+es , sin actualizar
+
+fr Si ça coupe, rien n’est perdu : un pod ne change de programme que s’il l’a reçu en entier.
+en If it cuts out, nothing is lost: a pod only switches programs once it has received all of it.
+es Si se corta, no se pierde nada: un pod solo cambia de programa si lo ha recibido entero.
+
+fr _: son programme est trop ancien pour la radio, il lui faut une dernière mise à jour par câble USB._
+en : its program is too old for radio updates, it needs one last update by USB cable._
+es : su programa es demasiado antiguo para la radio, necesita una última actualización por cable USB._
+
+fr Aucun autre pod allumé : seul le maître sera mis à jour._
+en No other pod is on: only the master will be updated._
+es No hay otro pod encendido: solo se actualizará el maestro._
+
+fr Un pod éteint se rattrape plus tard, avec un bouton qui apparaîtra ici.
+en A pod that is off can catch up later, with a button that will appear here.
+es Un pod apagado se pone al día más tarde, con un botón que aparecerá aquí.
+
+fr Ce fichier est trop gros. Prends mise_a_jour.bin.
+en This file is too big. Use mise_a_jour.bin.
+es Este archivo es demasiado grande. Usa mise_a_jour.bin.
+
+fr Dans la démo, il n’y a rien à mettre à jour.
+en There’s nothing to update in the demo.
+es En la demo no hay nada que actualizar.
+
+fr Mettre à jour les_
+en Update the_
+es ¿Actualizar los_
+
+fr _pods allumés ? Ça prend une à deux minutes. Garde-les près du maître.
+en _pods that are on? It takes one to two minutes. Keep them close to the master.
+es _pods encendidos? Tarda uno o dos minutos. Déjalos cerca del maestro.
+
+fr Mettre à jour le pod maître ?
+en Update the master pod?
+es ¿Actualizar el pod maestro?
+
+fr L’envoi a été coupé. Rapproche-toi du maître et recommence.
+en The transfer was cut off. Move closer to the master and try again.
+es El envío se ha cortado. Acércate al maestro y vuelve a intentarlo.
+
+fr Arrêté : chaque pod garde son programme.
+en Stopped: each pod keeps its program.
+es Parado: cada pod conserva su programa.
+
+fr Seuls les pods allumés restent dans la liste.
+en Only the pods that are on stay in the list.
+es Solo quedan en la lista los pods encendidos.
+
+fr C’est réglé : la distance actuelle au pod 1 compte pour 1 m.
+en All set: the current distance to pod 1 counts as 1 m.
+es Listo: la distancia actual al pod 1 cuenta como 1 m.
+
+fr Bleu d’un côté, orange de l’autre, pendant 15 secondes.
+en Blue on one side, orange on the other, for 15 seconds.
+es Azul a un lado, naranja al otro, durante 15 segundos.
+
+# ---- Le tableau géant
+fr Fermer
+en Close
+es Cerrar
+
+fr Records de la maison
+en House records
+es Récords de la casa
+
+fr Lance une partie depuis l’autre téléphone.
+en Start a game from the other phone.
+es Empieza una partida desde el otro teléfono.
+
+fr Prêt
+en Ready
+es Listos
+
+fr Fini
+en Over
+es Fin
+
+fr pour gagner
+en to win
+es para ganar
+
+fr prépare-toi
+en get ready
+es prepárate
+
+# ---- Les rubriques et le gros bouton
+fr Jouer
+en Play
+es Jugar
+
+fr Réglages
+en Settings
+es Ajustes
+
+fr Arrêter
+en Stop
+es Parar
+
+fr C’est mon circuit
+en That’s my circuit
+es Este es mi circuito
+
+fr Revanche
+en Rematch
+es Revancha
+
+fr C’est parti,_
+en Go,_
+es Adelante,_
+
+fr Partir tout de suite
+en Go right away
+es Empezar ya
+
+fr Continuer
+en Continue
+es Continuar
+
+fr Rejouer
+en Play again
+es Jugar otra vez
+
+fr Lancer le tournoi
+en Start the tournament
+es Empezar el torneo
+
+fr Démarrer la séance
+en Start the session
+es Empezar la sesión
+
+fr Relever le défi
+en Take the challenge
+es Aceptar el reto
+
+fr Démarrer
+en Start
+es Empezar
+
+fr , éteint
+en , off
+es , apagado
+
+fr , ne joue pas
+en , not playing
+es , no juega
+
+fr Téléphone un peu loin
+en Phone a bit far away
+es Teléfono un poco lejos
+
+# ---- Quand ça coupe
+fr Le maître s’est éteint puis rallumé : son courant a coupé._
+en The master went off and came back on: its power was cut._
+es El maestro se apagó y volvió a encenderse: se cortó la corriente._
+
+fr La partie est à refaire._
+en The game has to be replayed._
+es Hay que repetir la partida._
+
+fr Vérifie sa pile ou son câble.
+en Check its battery or its cable.
+es Revisa su batería o su cable.
+
+fr Le maître redémarre avec son nouveau programme. Si la page ne revient pas, reconnecte-toi à son Wi-Fi.
+en The master is restarting with its new program. If the page doesn’t come back, reconnect to its Wi-Fi.
+es El maestro se reinicia con su nuevo programa. Si la página no vuelve, conéctate otra vez a su Wi-Fi.
+
+fr Tout est éteint. Pour rallumer : deux tapes rapides sur chaque pod, le maître d’abord.
+en Everything is off. To switch back on: two quick taps on each pod, the master first.
+es Todo está apagado. Para encender: dos toques rápidos en cada pod, primero el maestro.
+
+fr Plus de nouvelles du maître. Si ton téléphone est juste trop loin, la partie continue et la page revient toute seule.
+en No news from the master. If your phone is just too far away, the game goes on and the page comes back by itself.
+es Sin noticias del maestro. Si tu teléfono solo está demasiado lejos, la partida sigue y la página volverá sola.
+
+fr Houston, on a perdu le pod maître. Vérifie que tu es sur son Wi-Fi.
+en Houston, we’ve lost the master pod. Check that you’re on its Wi-Fi.
+es Houston, hemos perdido el pod maestro. Comprueba que estás en su Wi-Fi.
+
+fr Seul
+en Solo
+es En solitario
+
+fr À deux
+en 2 players
+es A dos
+
+fr Tournoi
+en Tournament
+es Torneo
+
+fr Mode disco !
+en Disco mode!
+es ¡Modo disco!
+
+fr Un vrai coup d’pot !
+en Pure podluck!
+es ¡Vaya potra!
+
+fr Forte
+en Hard
+es Fuerte
+avant [72,
+
+# ---- Les couleurs (sous les pods, pour ceux qui n'y voient pas)
+fr blanc
+en white
+es blanco
+
+fr rouge
+en red
+es rojo
+
+fr vert
+en green
+es verde
+
+fr bleu
+en blue
+es azul
+
+fr orange
+en orange
+es naranja
+
+fr violet
+en purple
+es violeta
+
+fr jaune
+en yellow
+es amarillo
+
+fr veilleuse
+en dimmed
+es atenuado
+
+fr arc-en-ciel
+en rainbow
+es arcoíris
+
+# ---- Les petits mots
+fr _:_
+en :_
+es :_
+
+fr _%
+en %
+es ~%
+
+fr _%_
+en %_
+es ~%_
+
+fr _!
+en !
+es !
+
+fr _à_
+en _to_
+es _a_
+
+fr _sur_
+en _of_
+es _de_
+
+fr _: moins
+en : less
+es : menos
+
+fr _: plus
+en : more
+es : más
+
+fr _parties
+en _games
+es _partidas
+
+fr _partie
+en _game
+es _partida
+
+fr _points
+en _points
+es _puntos
+
+fr _point
+en _point
+es _punto
+
+fr _h environ
+en _h or so
+es _h más o menos
+
+fr plein
+en full
+es lleno
+
+fr rapide
+en fast
+es rápido
+
+fr douce
+en gentle
+es lento
+
+fr _dorment
+en _are asleep
+es _duermen
+
+fr _dort
+en _is asleep
+es _duerme
+
+fr version_
+en version_
+es versión_
+
+fr _soucis
+en _problems
+es _problemas
+
+fr _souci
+en _problem
+es _problema
+
+fr _compte
+en _counts
+es _cuenta
+
+fr rien
+en nothing
+es nada
+avant enG(ta):
+
+fr _;_
+en ;_
+es ;_
+
+fr absent
+en missing
+es ausente
+
+fr inconnu
+en unknown
+es desconocido
+
+fr _% de_
+en % of_
+es ~% de_
+
+fr canal_
+en channel_
+es canal_
+
+fr _Ko
+en _KB
+es _KB
+
+fr _Mo
+en _MB
+es _MB
+
+fr _sur 240
+en _of 240
+es _de 240
+
+fr _fois
+en _times
+es _veces
+
+fr , en_
+en , in_
+es , en_
+
+fr _joueurs,_
+en _players,_
+es _jugadores,_
+
+fr _vies
+en _lives
+es _vidas
+
+fr repos
+en rest
+es descanso
+avant '):
+
+fr De_
+en From_
+es De_
+
+fr _ms, moyenne_
+en _ms, average_
+es _ms, media_
+
+fr _: de_
+en : from_
+es : de_
+
+fr _parties.
+en _games.
+es _partidas.
+
+fr _partie.
+en _game.
+es _partida.
+
+fr parties
+en games
+es partidas
+avant pl(T0.n)?
+
+fr partie
+en game
+es partida
+avant pl(T0.n)?'parties':
+
+fr _victoires
+en _wins
+es _victorias
+
+fr _victoire
+en _win
+es _victoria
+
+fr touches
+en hits
+es toques
+avant nb(n), | 'touche', | u: | nb(h),
+
+fr touche
+en hit
+es toque
+avant :[
+
+fr jeux
+en games
+es juegos
+avant SU.r.length,
+
+fr vague
+en wave
+es oleada
+avant m===6?[
+
+fr vagues
+en waves
+es oleadas
+avant 'vague',
+
+fr paire
+en pair
+es par
+
+fr paires
+en pairs
+es pares
+
+fr bombe
+en bomb
+es bomba
+
+fr bombes
+en bombs
+es bombas
+
+fr passe
+en pass
+es pase
+
+fr passes
+en passes
+es pases
+
+fr tours
+en laps
+es vueltas
+avant pl(s.waves)?
+
+fr tour
+en lap
+es vuelta
+avant 'tours':
+
+fr erreurs
+en mistakes
+es errores
+
+fr erreur
+en mistake
+es error
+
+fr _gagne
+en _wins
+es _gana
+
+fr , encore_
+en ,_
+es , faltan_
+
+fr _touches.
+en _hits to go.
+es _toques.
+
+fr , niveau_
+en , level_
+es , nivel_
+
+fr , par_
+en , by_
+es , de_
+
+fr record
+en record
+es récord
+
+fr _contre_
+en _vs_
+es _contra_
+
+fr _secondes
+en _seconds
+es _segundos
+
+fr secondes
+en seconds
+es segundos
+
+fr joueur
+en player
+es jugador
+
+fr , joue
+en , playing
+es , juega
+
+fr un
+en one
+es uno
+avant ['',
+
+fr deux
+en two
+es dos
+avant 'un',
+
+fr trois
+en three
+es tres
+avant 'deux',
+
+fr facile
+en easy
+es fácil
+avant facile:
+
+fr difficile
+en hard
+es difícil
+avant difficile:
+
+fr perso
+en custom
+es a medida
+avant perso:
+
+fr _».
+en ”.
+es ».
+
+fr 1 000 touches
+en 1,000 hits
+es 1000 toques
+
+fr La page n’arrive pas à s’ouvrir sur ce téléphone. Essaie avec un autre, ou joue sans téléphone : tape 3 fois de suite sur un pod.
+en The page can’t open on this phone. Try another one, or play without a phone: tap a pod 3 times in a row.
+es La página no puede abrirse en este teléfono. Prueba con otro o juega sin teléfono: da 3 toques seguidos a un pod.
+
+fr Langue
+en Language
+es Idioma
+
+fr _Ton nouveau record, l’ancien était de_
+en _Your new record, the old one was_
+es _Tu nuevo récord, el anterior era de_
+
+fr T’as du pod !
+en Oh my pod!
+es ¡Podtentoso!
+
+# ---- La partie fixe de la page
+fr Les pods
+en The pods
+es Los pods
+
+fr Tes pods
+en Your pods
+es Tus pods
+
+fr Qui est qui ?
+en Who’s who?
+es ¿Quién es quién?
+
+fr Voir leur état
+en Show their state
+es Ver su estado
+
+fr Une couleur chacun
+en A colour each
+es Un color cada uno
+
+fr La réponse s’affiche sur les pods : lequel est lequel, ou lequel a un souci.
+en The answer shows on the pods: which is which, or which one has a problem.
+es La respuesta aparece en los pods: cuál es cuál, o cuál tiene un problema.
+
+fr Où sont-ils ?
+en Where are they?
+es ¿Dónde están?
+
+fr Carte estimée des pods
+en Estimated map of the pods
+es Mapa estimado de los pods
+
+fr Tourner
+en Rotate
+es Girar
+
+fr Retourner
+en Flip
+es Voltear
+
+fr Régler à 1 m
+en Set to 1 m
+es Fijar a 1 m
+
+fr Placer les pods comme ça sur le terrain
+en Place the pods like this on the court
+es Colocar así los pods en la pista
+
+fr Oublier les pods absents
+en Forget missing pods
+es Olvidar los pods ausentes
+
+fr Éteins tout avant de ranger ou d’expédier les pods. Pour rallumer : deux tapes rapides sur chaque pod.
+en Switch everything off before storing or shipping the pods. To switch back on: two quick taps on each pod.
+es Apágalo todo antes de guardar o enviar los pods. Para encender: dos toques rápidos en cada pod.
+
+fr Tableau de score géant
+en Giant scoreboard
+es Marcador gigante
+
+fr Wi-Fi du jeu
+en Game Wi-Fi
+es Wi-Fi del juego
+
+fr Pod maître
+en Master pod
+es Pod maestro
+
+fr Infos de la carte
+en Board info
+es Datos de la placa
+
+fr Changer de maître
+en Change master
+es Cambiar de maestro
+
+fr Rubriques
+en Sections
+es Secciones
+
+fr Montrer les camps sur les pods
+en Show the sides on the pods
+es Mostrar los campos en los pods
+
+fr Il joue avec les autres
+en It plays with the others
+es Juega con los demás
+
+fr En charge, il reste de côté. Allume l’interrupteur pour le faire jouer branché.
+en While charging it is set aside. Turn on the switch to let it play plugged in.
+es Mientras carga, se queda aparte. Activa el interruptor para que juegue enchufado.
+
+fr Sa carte
+en Its board
+es Su placa
+
+fr Essayer sur les pods
+en Try it on the pods
+es Probar en los pods
+
+fr Nouveau mot de passe
+en New password
+es Nueva contraseña
+
+fr 8 caractères au moins
+en At least 8 characters
+es Al menos 8 caracteres
+
+fr Changer le Wi-Fi
+en Change the Wi-Fi
+es Cambiar el Wi-Fi
+
+fr Le maître redémarre, puis tu te reconnectes avec le nouveau nom. Mot de passe perdu ? Coupe le Wi-Fi des téléphones et tape 20 fois de suite sur le pod maître : le Wi-Fi d’origine revient.
+en The master restarts, then you reconnect with the new name. Lost the password? Turn off Wi-Fi on the phones and tap the master pod 20 times in a row: the original Wi-Fi comes back.
+es El maestro se reinicia y luego te conectas con el nombre nuevo. ¿Contraseña perdida? Apaga el Wi-Fi de los teléfonos y da 20 toques seguidos al pod maestro: vuelve el Wi-Fi original.
+
+fr Choisir le fichier
+en Choose the file
+es Elegir el archivo
+
+fr Mettre à jour les pods en retard
+en Update the out-of-date pods
+es Actualizar los pods atrasados
+
+fr Chaque pod se contrôle tout seul : capteur, vibreur, lumières et pile. Pose-les à plat, et n’y touche plus.
+en Each pod checks itself: sensor, motor, lights and battery. Lay them flat and don’t touch them.
+es Cada pod se revisa solo: sensor, motor, luces y batería. Ponlos planos y no los toques.
+
+fr La force de tes tapes
+en How hard you hit
+es La fuerza de tus golpes
+
+fr la table
+en the table
+es la mesa
+
+fr tes tapes
+en your taps
+es tus golpes
+
+fr le réglage
+en the setting
+es el ajuste
+
+fr Comme dans un avion, le maître note tout ce qui se passe. Si quelque chose cloche, copie le journal et envoie-le à la personne qui t’aide. Aucun nom ni mot de passe dedans.
+en As on a plane, the master notes everything that happens. If something is off, copy the log and send it to the person helping you. No names or passwords in it.
+es Como en un avión, el maestro anota todo lo que pasa. Si algo va mal, copia el registro y envíaselo a la persona que te ayuda. No contiene nombres ni contraseñas.
+
+fr Copier le journal
+en Copy the log
+es Copiar el registro
+
+fr Ce qui s’est passé
+en What happened
+es Lo que ha pasado
+
+fr Le jeu aura son icône, comme une application, et prendra tout l’écran.
+en The game gets its own icon, like an app, and fills the whole screen.
+es El juego tendrá su icono, como una aplicación, y ocupará toda la pantalla.
+
+fr Dans Safari, touche Partager (le carré avec une flèche), puis « Sur l’écran d’accueil ».
+en In Safari, tap Share (the square with an arrow), then “Add to Home Screen”.
+es En Safari, toca Compartir (el cuadrado con una flecha) y luego «Añadir a pantalla de inicio».
+
+fr Dans Chrome, touche les trois points, puis « Ajouter à l’écran d’accueil ».
+en In Chrome, tap the three dots, then “Add to Home screen”.
+es En Chrome, toca los tres puntos y luego «Añadir a pantalla de inicio».
+
+fr Avant de l’ouvrir, rejoins le Wi-Fi du jeu, comme d’habitude.
+en Before opening it, join the game’s Wi-Fi as usual.
+es Antes de abrirlo, conéctate al Wi-Fi del juego, como siempre.
+
+# ---- La démonstration (hors du pod)
+fr Coup d’Pod, tableau de bord
+en Coup d’Pod, dashboard
+es Coup d’Pod, panel de control
+
+fr Démo : quand la partie est lancée, touche les pods.
+en Demo: once the game has started, tap the pods.
+es Demo: cuando empiece la partida, toca los pods.
+
+fr Un pod de moins
+en One pod fewer
+es Un pod menos
+
+fr Un pod de plus
+en One more pod
+es Un pod más
+
+fr Charger
+en Charge
+es Cargar
+
+fr Débrancher
+en Unplug
+es Desenchufar
+
+fr Avec téléphone
+en With phone
+es Con teléfono
+
+fr Tape 3 fois vite sur un pod, puis une fois par jeu. Ne touche plus : c’est parti.
+en Tap a pod 3 times quickly, then once per game. Hands off: here we go.
+es Da 3 toques rápidos a un pod y luego uno por juego. No toques más: ¡ya empieza!
+
+fr Exemple : ces parties sont inventées, pour te montrer la page.
+en Example: these games are made up, to show you the page.
+es Ejemplo: estas partidas son inventadas, para enseñarte la página.
+
+fr La démo ne démarre pas dans ce navigateur. Essaie avec Chrome ou Safari à jour.
+en The demo won’t start in this browser. Try an up-to-date Chrome or Safari.
+es La demo no arranca en este navegador. Prueba con Chrome o Safari actualizados.
+
+# ---- Les refus du pod maître (son programme les dit en français, la page les traduit) ; # : un nombre
+fr Une mise à jour est en cours : attends la fin.
+en An update is in progress: wait until it’s done.
+es Hay una actualización en curso: espera a que termine.
+
+fr Un nom court, sans guillemet.
+en A short name, without quotation marks.
+es Un nombre corto, sin comillas.
+
+fr Déjà 15 joueurs : enlèves-en un d’abord.
+en Already 15 players: remove one first.
+es Ya hay 15 jugadores: quita uno primero.
+
+fr Ce jeu demande au moins # pods allumés.
+en This game needs at least # pods switched on.
+es Este juego necesita al menos # pods encendidos.
+
+fr Ce jeu demande au moins # pod allumé.
+en This game needs at least # pod switched on.
+es Este juego necesita al menos # pod encendido.
+
+fr Ce jeu demande au moins # pods allumés. Ceux en charge restent de côté.
+en This game needs at least # pods switched on. The ones charging are set aside.
+es Este juego necesita al menos # pods encendidos. Los que cargan se quedan aparte.
+
+fr Ce jeu demande au moins # pod allumé. Ceux en charge restent de côté.
+en This game needs at least # pod switched on. The ones charging are set aside.
+es Este juego necesita al menos # pod encendido. Los que cargan se quedan aparte.
+
+fr Ce pod ne répond pas à l’essai.
+en This pod isn’t answering the test.
+es Este pod no responde a la prueba.
+
+fr Il faut un pod allumé, avec son capteur, et débranché du chargeur.
+en You need a pod that is switched on, has its sensor, and is off the charger.
+es Hace falta un pod encendido, con su sensor y fuera del cargador.
+
+fr Fais d’abord le test de la table.
+en Do the table test first.
+es Haz primero el test de la mesa.
+
+fr Allume au moins un autre pod.
+en Switch on at least one other pod.
+es Enciende al menos otro pod.
+
+fr Nom de 1 à 32 caractères, mot de passe de 8 à 63, sans accent ni guillemet.
+en Name of 1 to 32 characters, password of 8 to 63, no accents or quotation marks.
+es Nombre de 1 a 32 caracteres, contraseña de 8 a 63, sin acentos ni comillas.
+
+fr Ce fichier ne va pas. Prends mise_a_jour.bin.
+en This file isn’t right. Use mise_a_jour.bin.
+es Este archivo no sirve. Usa mise_a_jour.bin.
+
+fr Une mise à jour est déjà en cours.
+en An update is already in progress.
+es Ya hay una actualización en curso.
+
+fr Arrête d’abord la partie, puis recommence depuis cette page.
+en Stop the game first, then try again from this page.
+es Para primero la partida y vuelve a intentarlo desde esta página.
+
+fr Le maître n’arrive pas à relire son programme.
+en The master can’t read its own program back.
+es El maestro no consigue releer su programa.
+
+fr Trop de téléphones en direct.
+en Too many phones at once.
+es Demasiados teléfonos a la vez.
+
+fr Non.
+en No.
+es No.
+
+# ---- L'ordre des mots change : tout le bout de programme est remplacé
+code (on.length>1?' pods connectés':' pod connecté')+' sur '+S.pods.length+'.'
+en ' of '+S.pods.length+' pods connected.'
+es ' de '+S.pods.length+' pods conectados.'
+
+code (serres.length>1?'Les pods ':'Le pod ')+serres.join(', ')+(serres.length>1?' sentent':' sent')+' la table presque autant que tes tapes. Pose un tapis dessous ou écarte-'+(serres.length>1?'les':'le')+', puis refais le test.'
+en (serres.length>1?'Pods ':'Pod ')+serres.join(', ')+(serres.length>1?' feel':' feels')+' the table almost as much as your taps. Put a mat underneath or move '+(serres.length>1?'them':'it')+' further away, then run the test again.'
+es (serres.length>1?'Los pods ':'El pod ')+serres.join(', ')+(serres.length>1?' notan':' nota')+' la mesa casi tanto como tus golpes. Pon una alfombrilla debajo o sepára'+(serres.length>1?'los':'lo')+' un poco, y repite el test.'
+
+code 'Encore '+reste+(reste>1?' coups':' coup')+(c.k?' sans orange.':', sans orange cette fois.')
+en reste+(reste>1?' more knocks':' more knock')+(c.k?' with no orange.':', with no orange this time.')
+es (reste>1?'Quedan ':'Queda ')+reste+(reste>1?' golpes':' golpe')+(c.k?' sin naranja.':', esta vez sin naranja.')
+
+code s.replace(/\bvert\b/g,'blanc')
+en s.replace(/\bgreen\b/g,'white')
+es s.replace(/\bverde\b/g,'blanco')
+
+code s.replace(/\bTon\b/g,'Son').replace(/\bTa\b/g,'Sa').replace(/\bTes\b/g,'Ses').replace(/\btes\b/g,'ses')
+en s.replace(/\bYour\b/g,'Their').replace(/\byour\b/g,'their')
+es s.replace(/\bTu(s?)\b/g,'Su$1').replace(/\btu(s?)\b/g,'su$1')
+
+code 'Encore '+(D.e[etoile(D,v)]-v)+' pour l’étoile suivante. '
+en (D.e[etoile(D,v)]-v)+' more for the next star. '
+es 'A '+(D.e[etoile(D,v)]-v)+' de la siguiente estrella. '
+
+code ' en charge, de côté'+(R.vues<6?' : touche-'+(cote>1?'les':'le')+' pour jouer branché.':'.')
+en ' charging, set aside'+(R.vues<6?': tap '+(cote>1?'them':'it')+' to play plugged in.':'.')
+es ' cargando, aparte'+(R.vues<6?': tóca'+(cote>1?'los para que jueguen enchufados.':'lo para que juegue enchufado.'):'.')
+
+code et([nomS(c[0].j),nomS(c[1].j)])+' à égalité !'
+en et([nomS(c[0].j),nomS(c[1].j)])+' are tied!'
+es '¡Empate entre '+et([nomS(c[0].j),nomS(c[1].j)])+'!'
+
+code l.join(' et ')
+en l.join(' and ')
+es l.join(' y ').replace(/ y (h?i(?!e))/gi,' e $1')
+
+code q+'e pour l’instant.'
+en q+(q===2?'nd':q===3?'rd':'th')+' so far.'
+es q+'.º por ahora.'
+
+code ' : '+RANGS[rb][1]+' !'
+en ': '+RANGS[rb][1]+'!'
+es ': ¡'+RANGS[rb][1]+'!'
+
+code 'Record de la maison : tu passes devant '+(nomJ(chef.j1)||'l’ancien')
+en 'House record: you overtake '+(nomJ(chef.j1)||'the old one')
+es 'Récord de la casa: superas '+(nomJ(chef.j1)?'a '+nomJ(chef.j1):'el anterior')
+
+code (filtre?'Encore ':'Joue encore ')+(2-v.length)+(v.length?' partie':' parties')+' de '+J[a.j].n+' pour voir '+(filtre?'sa':'ta')+' courbe.'
+en (filtre?'':'Play ')+(2-v.length)+(v.length?' more game':' more games')+' of '+J[a.j].n+' to see '+(filtre?'their':'your')+' curve.'
+es (filtre?'':'Juega ')+(2-v.length)+(v.length?' partida':' partidas')+' más de '+J[a.j].n+' para ver '+(filtre?'su':'tu')+' curva.'
+
+code 'Encore '+nb(s[0]-h)+' touches avant «\u00a0'+s[1]+'\u00a0»'
+en nb(s[0]-h)+' more hits to “'+s[1]+'”'
+es nb(s[0]-h)+' toques más para «'+s[1]+'»'
+
+code 'Pas encore essayé'+(non.length>1?'s':'')+' : '
+en 'Not tried yet: '
+es 'Sin probar: '
+
+fr 1re touche
+en hit 1
+es toque 1
+
+code f.t.length+'e'
+en 'hit '+f.t.length
+es 'toque '+f.t.length
+
+code serieT-serieT%10+' touches d’affilée !'
+en serieT-serieT%10+' hits in a row!'
+es '¡'+(serieT-serieT%10)+' toques seguidos!'
+
+== Pareil dans les trois langues
+Pod_
+Pods
+_pods
+_pod
+_ms
+_ms._
+~mg)
+Pods,_
+8 pods
+Coup d’Pod
+iPhone
+Android
+Wi-Fi
+Ping-pong
+Veni, vidi, podi.
+Français
+English
+Español
+Cardio
+Radio
+Disco
+Normal
+_min
+_mg)
+_mV)
+_MHz,_
+_zzz
+Léa
+Tom
+Zoé
+192.168.4.1
+
+== Pas du texte : des mots du programme que le contrôle prendrait pour une phrase
+dur col
+col vies
+dur to mec cut
+’
+px Pod,sans-serif
+700 40px Pod
+<svg width="938" height="174"
+tps fixe ordre
+tps fixe
+_vif
+_non
+_mal
+petit doux
+doux petit
+past deco
+equipe file
+chif q
+nav button
+redémarrage
+Escape
+MacIntel
+Content-Type

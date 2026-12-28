@@ -18,6 +18,7 @@ Coup d'Pod, ce sont 1 à 16 pods lumineux sans fil pour les jeux de réflexes, l
 
 - **16 jeux**, seul ou à deux : Réflexe, Leurre rouge, Mémoire, Bombes, Duel, Ping-pong, Dégaine, Relais…
 - **8 jeux sans téléphone.** Trois tapes sur un pod, tu choisis en tapant, tu joues.
+- **En français, en anglais et en espagnol.** La page s'ouvre dans la langue de ton téléphone, voix comprise. Pour changer : tout en haut de Réglages.
 - **Toute la famille sur le même tableau.** Un prénom et une couleur par joueur, tournoi, défi du jour, tableau de score géant.
 - **De quoi s'entraîner.** Des séances toutes prêtes avec leurs repos, et un circuit que tu traces du doigt.
 - **46 LED tout autour** : la couleur se voit de côté et de loin.

@@ -2,7 +2,7 @@
 {
 let essaim,dernier=0;
 // Historique inventé, au format du pod maître (pod.ino, Run et Totals), pour que la page Progrès ait quelque chose à montrer.
-window.exemple='Exemple : ces parties sont inventées, pour te montrer la page.';
+window.exemple=(LG?LG>1?'Ejemplo: estas partidas son inventadas, para enseñarte la página.':'Example: these games are made up, to show you the page.':'Exemple : ces parties sont inventées, pour te montrer la page.');
 const invente=pf=>{
   let g=7;const al=()=>(g=(g*16807)%2147483647)/2147483647,H=864e5,auj=new Date();auj.setHours(18,20,0,0);
   const NOMS=[['Léa',0],['Tom',1],['Zoé',4]],PLUS=[[-45,2,0],[0,3,-.6],[35,-2,1.6]],CJ=Array(15).fill(0),L=[],JEUX=[0,3,1,4,0,3,2,6,0,1,4,3,12,5,0,8,3,4,1,14,0,3,7,9,15,0,15];let k=0;
@@ -21,7 +21,7 @@ const plus=async e=>{const i=e.pods.length,p=await e.ajoute(i===0,...PLACES[i],i
 const enCharge=p=>{p.soc=socDe(p.mv);p.branche(1)};
 // la charge en accéléré : une seconde ici vaut dix minutes
 const charge=()=>{for(const p of essaim.pods)if(p.prise===1&&p.on){const i=p.mA();p.soc=Math.min(100,(p.soc??socDe(p.mv))+i*600/3600/33.5);p.mv=Math.round(mvDe(p.soc)+i*.2);if(p.soc>=100){p.mv=4180;p.branche(2)}}};
-const banniere=()=>{$('d-sans').textContent=window.brut?'Avec téléphone':'Sans téléphone';$('d-mot').textContent=window.brut?'Tape 3 fois vite sur un pod, puis une fois par jeu. Ne touche plus : c’est parti.':'Démo : quand la partie est lancée, touche les pods.';$('d-nb').textContent=essaim.pods.length+' pods';$('d-moins').disabled=essaim.pods.length<3;$('d-plus').disabled=essaim.pods.length>15;$('d-ch').textContent=ch.length?'Débrancher':'Charger'};
+const banniere=()=>{$('d-sans').textContent=window.brut?(LG?LG>1?'Con teléfono':'With phone':'Avec téléphone'):(LG?LG>1?'Sin teléfono':'No phone':'Sans téléphone');$('d-mot').textContent=window.brut?(LG?LG>1?'Da 3 toques rápidos a un pod y luego uno por juego. No toques más: ¡ya empieza!':'Tap a pod 3 times quickly, then once per game. Hands off: here we go.':'Tape 3 fois vite sur un pod, puis une fois par jeu. Ne touche plus : c’est parti.'):(LG?LG>1?'Demo: cuando empiece la partida, toca los pods.':'Demo: once the game has started, tap the pods.':'Démo : quand la partie est lancée, touche les pods.');$('d-nb').textContent=essaim.pods.length+' pods';$('d-moins').disabled=essaim.pods.length<3;$('d-plus').disabled=essaim.pods.length>15;$('d-ch').textContent=ch.length?(LG?LG>1?'Desenchufar':'Unplug':'Débrancher'):(LG?LG>1?'Cargar':'Charge':'Charger')};
 const passe=n=>{for(let i=0;i<n;i++)essaim.pas()};
 window.couper=i=>essaim.pods[i].allume();   // son courant coupe un instant : il repart de zéro
 window.taper=i=>{const p=essaim&&essaim.pods[i];if(p)p.tape()};
@@ -42,11 +42,11 @@ window.pret=(async()=>{
   const tic=t=>{const n=Math.min(100,Math.round(t-dernier));dernier+=n;if(t-dernier>200)dernier=t;for(let i=0;i<n;i++)e.pas();requestAnimationFrame(tic)};
   requestAnimationFrame(t=>{dernier=t;tic(t)});
 })();
-window.pret.catch(()=>{$('demo').textContent='La démo ne démarre pas dans ce navigateur. Essaie avec Chrome ou Safari à jour.'});
+window.pret.catch(()=>{$('demo').textContent=(LG?LG>1?'La demo no arranca en este navegador. Prueba con Chrome o Safari actualizados.':'The demo won’t start in this browser. Try an up-to-date Chrome or Safari.':'La démo ne démarre pas dans ce navigateur. Essaie avec Chrome ou Safari à jour.')});
 window.api=async(chemin,o)=>{
   const [p,q]=chemin.split('?'),args=Object.fromEntries(new URLSearchParams(o&&o.body||q||''));
   const m=essaim.pods[0];if(!m.on)throw new Error('redémarrage');
-  if(m.dort){if(m.veille&2)throw new Error('éteint');await m.allume()}
+  if(m.dort){if(m.veille&2)throw new Error((LG?LG>1?'apagado':'off':'éteint'));await m.allume()}
   if(p==='/raz')window.exemple='';
   const r=m.web(p,args);
   return{ok:r.code<400,text:async()=>r.texte,json:async()=>JSON.parse(r.texte)};

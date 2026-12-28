@@ -16,8 +16,9 @@ Coup d'Pod is a set of 1 to 16 wireless light pods for reflex games, sports dril
 
 ## Why you'll want a stack of them
 
-- **16 games**, alone or two players: Reflex, Red decoy, Memory, Bombs, Duel, Ping-pong, Quick draw, Relay…
+- **16 games**, alone or two players: Reflex, Red herring, Memory, Bombs, Duel, Ping-pong, Quick draw, Relay…
 - **8 of them need no phone.** Tap a pod three times, pick a game by tapping, play.
+- **In English, French and Spanish.** The page opens in your phone's language, voice included; change it at the top of Settings.
 - **One scoreboard for the whole family.** A name and a colour for each player, tournaments, a challenge of the day, a giant score display.
 - **Real training.** Ready-made sessions with their rest times, and a course you draw with your finger.
 - **46 LEDs around the edge**, so you can see the colour from the side and from across the room.

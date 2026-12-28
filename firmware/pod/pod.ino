@@ -36,7 +36,7 @@ constexpr uint8_t CHANNEL = 1;        // canal Wi-Fi commun à tous les pods
 constexpr uint8_t ADXL = 0x53;
 constexpr uint8_t MAX_PODS = 16;
 constexpr uint32_t OFFLINE_MS = 4000;
-constexpr uint8_t VERSION = 10;           // à augmenter à chaque programme : le maître signale les pods restés sur un ancien
+constexpr uint8_t VERSION = 11;           // à augmenter à chaque programme : le maître signale les pods restés sur un ancien
 constexpr uint16_t LOW_MV = 3400, EMPTY_MV = 3150;   // pile faible (15 %) ; pile vide : le pod s'endort pour la protéger
 
 enum Type : uint8_t { HELLO, WELCOME, LIGHT, SHOW, OFF, HIT, MISS, SLEEP, FREE, WATT, CHOIX, MAITRE, NEUF, RECU, VU, PING, EXAM, NOTE };   // EXAM : passe la visite médicale (réponse : un Examen à la place de chief et near) ; NOTE : une ligne pour la boîte noire du maître ; VU : bien reçu (round : de quel ordre, fx : son type) ; PING : un aller-retour, pour mesurer la liaison ; NEUF : un nouveau programme part du maître ; RECU : où en est un pod avec lui ; MAITRE : « je mène un jeu », chaque seconde ; CHOIX : trois tapes sur ce pod, pour jouer sans téléphone ; WATT : « je suis sur le chargeur », pour les autres pods de la pile et pour la page
